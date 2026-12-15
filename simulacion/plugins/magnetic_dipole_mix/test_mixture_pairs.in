@@ -1,0 +1,58 @@
+# Pairwise mixture check; execute from the project root with -var a1/-var a2/-var out.
+plugin load lammps/reloj/2d/plugins/magnetic_dipole_mix/build-release/magnetic_dipole_mix.dylib
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+region box block -0.03 0.03 -0.03 0.03 -0.0005 0.0005 units box
+create_box 2 box
+
+# Three isolated type-1/type-1 dipole pairs: longitudinal, transverse, oblique.
+create_atoms 1 single 0.0000 0.0100 0.0 units box
+create_atoms 1 single 0.0000 0.0110 0.0 units box
+create_atoms 1 single -0.0110 0.0100 0.0 units box
+create_atoms 1 single -0.0100 0.0100 0.0 units box
+create_atoms 1 single 0.0100 0.0100 0.0 units box
+create_atoms 1 single 0.0107071067811865 0.0107071067811865 0.0 units box
+
+# A tangentially sheared type-1/type-2 contact, plus an independent type-2/type-2 contact.
+create_atoms 1 single -0.02000 -0.02000 0.0 units box
+create_atoms 2 single -0.019501 -0.02000 0.0 units box
+create_atoms 2 single 0.01900 -0.02000 0.0 units box
+create_atoms 2 single 0.019499 -0.02000 0.0 units box
+# A separate type-1/type-1 overlap to test its mechanical contact law.
+create_atoms 1 single 0.02000 0.02000 0.0 units box
+create_atoms 1 single 0.020499 0.02000 0.0 units box
+group grains type 1 2
+set group grains diameter 0.0005
+set group grains density 7870.0
+set atom 7 vy 1.0e-5
+set atom 8 vy -1.0e-5
+set atom 11 vy 1.0e-5
+set atom 12 vy -1.0e-5
+
+neighbor 0.0001 bin
+neigh_modify delay 0
+variable gran string "hertz/material 5.0e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_style hybrid/overlay granular ${gran} magnetic/dipole/mix ${Bo_m} 0.0 0.00375 0.0005 5.150903e-7 9.81
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/mix ${a1} ${a2}
+fix integrate grains nve/sphere
+fix plane grains enforce2d
+timestep 2.0e-7
+thermo 1
+thermo_style custom step pe
+thermo_modify format float %.16g
+
+# Build nonzero Mindlin tangential history without magnetic forces, then compare a run 0.
+pair_coeff * * magnetic/dipole/mix deactivate
+run 20
+run 0
+write_dump grains custom ${out}_off.dump id type x y z radius vx vy vz omegaz fx fy fz tqx tqy tqz modify sort id format float %.16g
+pair_coeff * * magnetic/dipole/mix activate
+run 0
+write_dump grains custom ${out}_on.dump id type x y z radius vx vy vz omegaz fx fy fz tqx tqy tqz modify sort id format float %.16g
+print "MIX_PAIR_TEST_COMPLETE factors=${a1},${a2} step=$(step)"

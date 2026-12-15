@@ -1,0 +1,7 @@
+variable nlocal equal 0
+variable k_local equal (0)/((v_nlocal+(v_nlocal==0))*2)
+variable elapsed equal 0.4
+variable range_n equal 0
+variable above equal 20
+variable jamcheck equal (v_elapsed>=0.36)*(v_range_n==0)*(v_above>=20)*(v_k_local<1.0e-4)
+print "K_LOCAL=${k_local} JAM_CHECK=${jamcheck}"

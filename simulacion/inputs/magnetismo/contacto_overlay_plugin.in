@@ -1,0 +1,30 @@
+# -var plugin ... -var out ... -var Bo 0|1 -var steps 0|... -var vy ...
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+boundary f f p
+newton off
+comm_modify vel yes
+region box block -0.005 0.005 -0.005 0.005 -0.0005 0.0005 units box
+create_box 1 box
+create_atoms 1 single 0.0 0.0 0.0 units box
+create_atoms 1 single 0.00049 0.0 0.0 units box
+group first id 1
+group second id 2
+set group all diameter 0.0005
+set group all density 7870.0
+velocity first set 0.0 ${vy} 0.0
+neighbor 0.0001 bin
+neigh_modify delay 0
+variable gran string "hertz/material 5.0e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_style hybrid/overlay granular magnetic/dipole/fixed ${Bo} 1.5707963267948966 0.0025 0.0005 5.150903e-7 9.81
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/fixed
+fix integracion all nve/sphere
+fix plano all enforce2d
+timestep 2.0e-7
+thermo_style custom step pe ke
+thermo 10
+run ${steps}
+write_dump all custom ${out} id x y z vx vy vz omegaz fx fy fz tqx tqy tqz radius modify sort id format float %.16g

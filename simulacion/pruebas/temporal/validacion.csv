@@ -1,0 +1,15 @@
+prueba,tiempo_s,esperado,observado,unidad,resultado
+energia_periodica_T0,0,1,1,razon,OK
+energia_periodica_T8,0.0125,0.5,0.5000000000000002,razon,OK
+energia_periodica_T4,0.025,0,8.024582750190568e-32,razon,OK
+energia_periodica_T2,0.05,1,1,razon,OK
+energia_periodica_3T4,0.075,0,3.374459510989177e-32,razon,OK
+energia_periodica_T,0.1,1,1,razon,OK
+fuerzas_axial_y_lateral_max_error,,0,1.0587911840678754e-21,N,OK
+fuerza_magnetica_par_mixto,,0,0,N,OK
+fuerza_magnetica_desactivada,,0,0,N,OK
+torque_magnetico,,0,0,Nm,OK
+modo_estatico_dump_campos_y_torques_igual_original,,1,1,booleano,OK
+modo_estatico_energia_igual_original,,1,1,booleano,OK
+fase_origen_no_nulos_max_error_energia_normalizada,,0,3.3306690738754696e-16,razon,OK
+reactivacion_misma_fase_dump_igual,,1,1,booleano,OK

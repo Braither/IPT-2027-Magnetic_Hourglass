@@ -1,0 +1,36 @@
+# Candidate SPIN test on the active 30 Sep 2026 Update 1 executable.
+# Invoke from lammps/reloj/2d with -var theta_deg 90 -var bo 1.
+dimension 2
+units si
+atom_style hybrid sphere spin
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+region box block -0.004 0.004 -0.003 0.003 -0.0005 0.0005 units box
+create_box 1 box
+create_atoms 1 single 0.00075 0 0 units box
+create_atoms 1 single 0 0 0 units box
+variable d equal 0.0005
+variable rho equal 7870.0
+variable grav equal 9.81
+variable mass equal v_rho*PI*v_d^3/6.0
+variable mu0 equal 4.0*PI*1.0e-7
+variable muB equal 9.2740100783e-24
+variable mu equal sqrt(2.0*PI*v_d^4*v_mass*v_grav*v_bo/(3.0*v_mu0))
+variable gspin equal v_mu/v_muB
+variable theta equal v_theta_deg*PI/180.0
+mass 1 ${rho}
+set group all diameter ${d}
+set group all density ${rho}
+set group all spin/atom ${gspin} $(sin(v_theta)) $(-cos(v_theta)) 0.0
+pair_style hybrid/overlay granular spin/dipole/cut 0.0025
+pair_coeff * * granular hertz/material 5e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji
+pair_coeff * * spin/dipole/cut 0.0025
+fix integrate all nve/sphere
+fix planar all enforce2d
+thermo_style custom step atoms pe
+thermo 1
+dump snap all custom 1 resultados/paso6_1_dipolos/spin_probe_theta${theta_deg}_Bo${bo}.dump id type x y z radius mass fx fy fz tqx tqy tqz sp spx spy spz
+dump_modify snap first yes sort id format float %.16g
+run 0

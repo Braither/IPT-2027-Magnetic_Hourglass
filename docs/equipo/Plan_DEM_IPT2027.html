@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPT 2027 · Del campo magnético al bloqueo</title>
+<style>
+:root{--ink:#112f43;--body:#203844;--accent:#00695f;--line:#d2e1e2;--pale:#f1f8f7;--warm:#ffcd80;color:var(--body);font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-padding-top:4.4rem}
+*{box-sizing:border-box}body{margin:0;background:#fff}header,footer{background:var(--ink);color:white}header{padding:3.2rem 0 2.55rem;border-top:5px solid #369d92}
+.wrap,main{width:min(94%,1000px);margin:auto}
+header p{max-width:760px;color:#e0eeef;font-size:1.16rem;margin:1rem 0 0}
+small{font-size:.8rem;letter-spacing:.09em;color:var(--warm);font-weight:700;text-transform:uppercase}
+h1{font:600 clamp(2rem,4.7vw,3.35rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.7rem 0 0}
+nav{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1.6rem;overflow-x:auto;padding:.1rem 0}
+a{color:var(--accent);text-underline-offset:.22rem}
+nav a{font-weight:650;padding:.78rem .05rem;font-size:.88rem;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus{border-color:var(--accent)}:focus-visible{outline:2px solid #1f8b9e;outline-offset:1px}
+section{padding:2.35rem 0;border-bottom:1px solid var(--line)}h2,h3,strong,summary{color:var(--ink)}
+h2{font:600 clamp(1.6rem,3.35vw,2.15rem)/1.17 Georgia,serif;letter-spacing:-.023em;margin:0 0 1.1rem}
+h2 span{display:inline-block;margin-right:.7rem;color:var(--accent);font:700 1rem/1.2 ui-monospace,monospace;letter-spacing:0}
+h3{margin:1.85rem 0 .6rem;line-height:1.25;font-size:1.23rem}p,li{max-width:90ch;overflow-wrap:anywhere}p{margin:.78rem 0}
+ol,ul{padding-left:1.35rem}li{margin:.55rem 0}li::marker{font-weight:bold;color:var(--accent)}
+.tablewrap{overflow-x:auto;margin:1rem 0 1.3rem;border-bottom:1px solid #aecbcb}
+table{border-collapse:collapse;width:100%;font-size:.925rem;line-height:1.44;text-align:left;font-variant-numeric:tabular-nums}
+thead{background:var(--ink);color:white}
+th,td{padding:.77rem .82rem;vertical-align:top}td{border-top:1px solid var(--line)}
+tbody tr:nth-child(even){background:var(--pale)}tbody tr:hover{background:#ecf5fb}
+td:first-child{color:var(--accent);font-weight:680}#guion td:nth-child(2){font-weight:650;color:var(--ink);width:26%}
+#guion td:first-child{width:7.45rem;white-space:nowrap}#codigo td:first-child{width:18%}#codigo td:nth-child(2){width:47%}
+#limites td:not(:first-child){font-weight:650}
+.controls,.controls>div{display:flex;align-items:center;gap:.44rem;flex-wrap:wrap}.controls{margin-top:1.5rem;justify-content:space-between}
+.controls b{margin-right:.5rem}.controls span{font-size:.92rem;color:var(--accent);font-weight:650}
+button{background:white;color:var(--accent);border:1px solid #9cbdbd;padding:.47rem .84rem;cursor:pointer;border-radius:.25rem;line-height:1.3;font-family:inherit;font-size:.875rem;font-weight:600}
+button:hover{background:var(--pale)}button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+aside{border-left:3px solid #d59c45;padding-left:1rem;font-size:.95rem}
+code{font: .91em/1.45 ui-monospace,Menlo,Consolas,monospace;background:#ecf3f4;color:#14475b;padding:.05rem .21rem;border-radius:2px;overflow-wrap:anywhere}
+pre{padding:1rem 1.1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.91rem;background:#142f40;border-left:4px solid #40b29f;color:#f1fffa;tab-size:3}
+pre code{background:none;color:inherit;padding:0}
+#abrir{margin:.5rem 0 1rem}details{border-top:1px solid var(--line);font-size:.95rem}
+details:last-of-type{border-bottom:1px solid var(--line)}summary{padding:1rem .3rem;font-size:1.06rem;cursor:pointer;font-weight:650}summary::marker{color:var(--accent)}
+details[open] summary{color:var(--accent)}details[open]{padding-bottom:1rem}details p:first-of-type{margin-top:0}
+#limites .tablewrap+p,#b01 .tablewrap:first-of-type+p{border-left:3px solid var(--accent);background:var(--pale);padding:1rem 1.25rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;padding:1.65rem 0;font-size:.9rem}footer a{color:#fff}
+@media(max-width:760px){
+:root{font-size:16px}.wrap,main{width:91%}header{padding:2rem 0}header p{font-size:1.05rem}nav{position:static}nav .wrap{column-gap:1.18rem;row-gap:0;justify-content:center;flex-wrap:wrap;padding:.27rem 0}nav a{padding:.17rem 0;border-bottom-width:1px;font-size:.86rem}
+:root{scroll-padding-top:1rem}#b01 .tablewrap:nth-of-type(2) th:nth-child(2){white-space:nowrap}
+#b01 table{min-width:0;font-size:.85rem;line-height:1.34}
+#b01 th,#b01 td{padding:.55rem .34rem;overflow-wrap:anywhere}
+#b01 th:first-child{text-align:left}
+#b01 .tablewrap:first-of-type th:first-child{width:23%}
+#b01 .tablewrap:first-of-type th:nth-child(2){width:23%}
+#b01 .tablewrap:first-of-type th:nth-child(3){width:21%}
+#b01 .tablewrap:nth-of-type(2) td:first-child{white-space:nowrap}
+#b01 .tablewrap:nth-of-type(2) th:first-child{width:25%}
+@media(max-width:365px){#b01 th,#b01 td{font-size:.78rem;padding:.45rem .18rem}}section{padding:1.8rem 0}th,td{padding:.6rem .48rem}table{min-width:490px}#limites table{min-width:0;font-size:.85rem}#limites th{overflow-wrap:anywhere}#guion table,#guion tbody,#guion td,#guion tr,#codigo table,#codigo tbody,#codigo tr,#codigo td{display:block;min-width:0;width:100%!important}
+#guion thead,#codigo thead{display:none}#guion td,#codigo td{border:none;padding:.22rem .7rem}#guion tr,#codigo tr{padding:.6rem 0;border-top:1px solid var(--line)}
+#guion td:nth-child(2),#codigo td:first-child{font-size:1rem}#codigo td:last-child{font-style:italic}
+button{padding:.5rem .6rem}pre{padding:.75rem .65rem}.controls b{font-size:.89rem;margin-right:.12rem}
+}
+@media print{
+:root{font-size:10.4pt}nav,button,.controls>div,footer{display:none!important}header{padding:0 0 1rem;background:white;border:0}header,header p,small{color:var(--ink)}section{padding:1.4rem 0}.wrap,main{width:100%}
+h2,h3,summary{break-after:avoid}section:nth-child(n+2){break-before:page}table{min-width:0}tr,pre,li{break-inside:avoid}thead,pre{color:var(--ink);background:#eee}details>*,details::details-content{display:block!important;content-visibility:visible!important}summary{padding:.6rem 0}th,td{padding:.5rem}details{font-size:.9rem}.tablewrap{overflow:visible}aside[hidden]{display:none}
+}
+</style></head>
+<body id="inicio"><header><div class="wrap"><small>IPT 2027 &nbsp; / &nbsp; Reloj de arena magnético</small><h1>Del campo magnético al bloqueo</h1><p>En dos ensayos con los mismos granos, ¿por qué se vacía la tolva con el campo vertical y quedan 328 granos con el horizontal? Seguiremos la misma preparación desde el código hasta la gráfica para distinguir lo que observamos de lo que suponemos.</p>
+</div></header>
+<nav aria-label="Secciones"><div class="wrap"><a href="#guion">Guion</a><a href="#b01">Caso B01</a><a href="#codigo">Simulación</a><a href="#limites">Resultados y límites</a><a href="#mapa">Mapa de archivos</a></div></nav><main><section id="guion"><h2><span>01</span>Guion para discutir</h2><p><strong>IPT 2027 · Simulación del reloj de arena magnético.</strong> Propongo siete láminas y 12 minutos de exposición. Llevaría un PDF, un video MP4 de 10 a 15 segundos con dos descargas sincronizadas y una imagen de ambas al corte por si falla la reproducción. En pantalla bastan dos fragmentos de código. El equipo puede consultar el resto en esta guía.</p>
+<div class="controls"><div role="group" aria-label="Duración del guion"><b>Duración</b><button data-min="10" aria-pressed="false">10 min</button><button data-min="12" aria-pressed="true">12 min</button><button data-min="15" aria-pressed="false">15 min</button></div><span aria-live="polite" id="total">7 láminas · 12 minutos</span></div><div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tiempo</th>
+<th>Pregunta que responde la lámina</th>
+<th>Qué mostrar y qué explicar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:00–1:00</td>
+<td>1. ¿Qué cambia al girar el campo?</td>
+<td>Dos vistas sincronizadas de B01. Con campo vertical la tolva se vacía. Con el horizontal quedan 328 granos a los 2 s. Preguntar qué tendríamos que mantener igual para comparar.</td>
+</tr>
+<tr>
+<td>1:00–2:30</td>
+<td>2. ¿Cómo nace una corrida?</td>
+<td>Seguir una fila del manifiesto. Python genera la geometría, las posiciones y las especies, prepara la entrada, llama al motor y registra parámetros y resultados.</td>
+</tr>
+<tr>
+<td>2:30–4:30</td>
+<td>3. ¿Qué calcula LAMMPS?</td>
+<td>Un grano, un vecino y una pared. Explicar peso, contacto, fricción, giro y avance temporal. Mostrar el tapón durante el asentamiento y fijar el cero del reloj al retirarlo.</td>
+</tr>
+<tr>
+<td>4:30–6:00</td>
+<td>4. ¿Cómo añadimos magnetismo?</td>
+<td>Mostrar tres líneas de la entrada y dos del código C++. Explicar qué pares sienten la fuerza dipolar y por qué la dirección relativa importa.</td>
+</tr>
+<tr>
+<td>6:00–8:00</td>
+<td>5. ¿Qué distingue a los campos?</td>
+<td>Comparar campo uniforme, fuerza externa, campo espacial y modulación temporal. Mostrar B01 antes y después de cambiar el campo a los 2 s.</td>
+</tr>
+<tr>
+<td>8:00–10:00</td>
+<td>6. ¿Cómo se mide la descarga?</td>
+<td>Seguir el grano 1151 en tres cruces. Calcular el saldo de B01, comprobar la población restante y distinguir una pausa del bloqueo al corte.</td>
+</tr>
+<tr>
+<td>10:00–12:00</td>
+<td>7. ¿Qué podemos afirmar?</td>
+<td>Recuperar la gráfica de la lámina 04 de avances. Contrastar caudal activo y bloqueo en 20 preparaciones. Cerrar con la prueba de sensibilidad al paso y los límites de la extrapolación experimental.</td>
+</tr>
+</tbody></table></div>
+<aside data-tip="10"><p><strong>Versión de 10 minutos.</strong> Usar 0:30, 1:00, 1:30, 1:30, 1:30, 2:00 y 2:00. Abrir con dos fotogramas, resumir la preparación en una fila y mencionar la polidispersidad solo al hablar de los límites.</p></aside>
+<aside data-tip="15"><p><strong>Versión de 15 minutos.</strong> Usar 1:00, 2:00, 2:30, 2:00, 2:30, 2:30 y 2:30. Añadir cómo se comprueban las semillas, el paso temporal, la fuerza entre dos granos, el control con fuerza externa, la censura y el alcance de las pruebas numéricas.</p></aside>
+<p><strong>Reservar para preguntas.</strong> Compilación, rutas de bibliotecas, deducción completa del dipolo, Kaplan–Meier, ajuste de Beverloo y modelo de trampas. El objetivo de esta reunión es que el equipo sepa localizar una decisión física y seguir su efecto hasta el dato.</p>
+</section><section id="b01"><h2><span>02</span>El caso que conecta toda la charla</h2><p><strong>B01 identifica la preparación. H30 y V30 son dos condiciones con el mismo número de Bond, Bo = 30.</strong> Los 1.200 granos tienen diámetro de 0,575 mm y densidad de 7.870 kg/m³. Hay 600 magnetizables. La abertura mide D = 3,45 mm, es decir, D/d = 6. La semilla mecánica es 2026 y la de especies es 73026. El control C0, H30 y V30 comparten la misma huella digital del archivo de granos asentados. Todos los tiempos de cruce se miden desde que se retira el tapón.</p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Condición de B01</th>
+<th align="right">Último descenso</th>
+<th align="right">Granos arriba</th>
+<th>Desenlace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C0, sin campo</td>
+<td align="right">0,730 s</td>
+<td align="right">0</td>
+<td>Vaciado.</td>
+</tr>
+<tr>
+<td>V30, vertical</td>
+<td align="right">1,004 s</td>
+<td align="right">0</td>
+<td>Vaciado.</td>
+</tr>
+<tr>
+<td>H30, horizontal</td>
+<td align="right">0,789 s</td>
+<td align="right">328</td>
+<td>La espera seguía abierta a los 2 s.</td>
+</tr>
+</tbody></table></div>
+<p>En H30, el motor retira el tapón en el paso 43.200, tras 0,216 s de asentamiento. Ahí empieza el reloj de descarga. Al corte han pasado 1,211 s desde el último descenso. <strong>El último descenso de H30 ocurrió antes que el de V30 porque el flujo se detuvo con carga.</strong> Solo tiene sentido llamar a ese instante tiempo de vaciado cuando la tolva realmente se vacía.</p>
+<h3>El grano 1151 cruza tres veces</h3>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="right">Tiempo</th>
+<th>Sentido</th>
+<th align="right">Aporte al saldo</th>
+<th>¿Primera bajada?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">4,877 ms</td>
+<td>Baja</td>
+<td align="right">+1</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td align="right">7,022 ms</td>
+<td>Sube</td>
+<td align="right">−1</td>
+<td>No</td>
+</tr>
+<tr>
+<td align="right">7,271 ms</td>
+<td>Baja</td>
+<td align="right">+1</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p><strong>Pregunta para el equipo.</strong> ¿Descargamos dos granos? El detector registró dos descensos, un ascenso y un solo grano distinto. En toda la corrida hubo 874 descensos y 2 ascensos. El saldo es 872, y 1.200 − 872 = 328. El balance concuerda con el registro de población.</p>
+<p><strong>Dos caudales para la misma corrida.</strong> El caudal medio de B01 con H30 fue 872/2 = <strong>436 granos/s</strong>. La única pausa de al menos 10 t_g (76,6 ms) fue la espera final de 1,211 s. Al descontarla quedan 0,789 s activos y el mismo saldo. El caudal activo fue de <strong>1.105 granos/s</strong>. Aquí t_g = √(d/g) es el tiempo gravitacional, d el diámetro nominal y g la aceleración de la gravedad. El caudal medio mide el rendimiento durante la observación completa. El activo describe el ritmo mientras fluye.</p>
+<p>El cruce se identifica cuando el centro atraviesa el plano y = 0 y la posición horizontal interpolada cumple |x| ≤ D/2. Un nuevo descenso del mismo ID cuenta para el flujo y cierra una espera. Solo su primer descenso suma a la meta de granos distintos.</p>
+<p><strong>Tres relojes.</strong> En B01 H30 la integración avanza cada 5 µs, la franja de cruces se guarda cada 100 µs y la trayectoria completa cada 10 ms. Los tres pasos del grano 1151 caben entre dos imágenes del video. Para medir se usa la franja fina. Aunque la franja se llame <code>franja_10us.dump.gz</code>, en esta corrida <code>detector.json</code> registra 0,0001 s entre muestras. Los tiempos de cruce se interpolan. Mostrar tres decimales en milisegundos permite reconocer el registro y no garantiza precisión de un microsegundo.</p>
+</section><section id="codigo"><h2><span>03</span>El código que vale la pena explicar</h2><h3>De una fila del manifiesto a una figura</h3>
+<ol>
+<li><strong>Elegir la comparación.</strong> En <code>manifest.csv</code>, la fila <code>B01_H30</code> fija condición y semillas. <code>launch.py</code> comprueba que el estado asentado coincide con el del control.</li>
+<li><strong>Preparar la entrada.</strong> <code>parametrizar.py</code> adapta la plantilla. Se leen juntos <code>input.in</code> y los parámetros efectivos de <code>run.json</code>, porque los valores de la llamada pueden sustituir los predeterminados.</li>
+<li><strong>Simular y observar.</strong> LAMMPS aplica gravedad, contactos y fuerzas magnéticas. Guarda el campo en <code>campo.dat</code>, la población en <code>descarga.dat</code> y las trayectorias cerca de la abertura en <code>franja_10us.dump.gz</code>.</li>
+<li><strong>Medir y comprobar.</strong> <code>detectar_cruces.py</code> convierte las trayectorias en <code>eventos_cruce.csv</code>. Se compara el saldo con la población que sigue arriba y se revisa el balance de granos presentes y recogidos.</li>
+<li><strong>Comparar preparaciones.</strong> <code>analyze.py</code> produce una fila por corrida en <code>realizations.csv</code>. <code>consolidar.py</code> reúne las campañas en <code>comparacion_campos.csv</code>. El denominador para estimar el bloqueo es el número de preparaciones, aquí 20 por condición.</li>
+</ol>
+<h3>Qué hace cada parte del programa</h3>
+<p><strong>Python organiza los ensayos.</strong> El manifiesto identifica cada preparación y condición. El programa combina la plantilla de LAMMPS con los parámetros, genera el archivo de entrada y registra la llamada al motor. El archivo de geometría física es <code>tolva.line</code>. La malla <code>tolva.obj</code> sirve para visualizar.</p>
+<p><strong>LAMMPS calcula el movimiento.</strong> El método de elementos discretos (DEM) lleva la posición, velocidad y rotación de cada grano. En un paso de Verlet, el motor actualiza parcialmente las velocidades y avanza las posiciones, revisa si hace falta reconstruir la lista de vecinos, calcula fuerzas y torques, completa la actualización y escribe las salidas que corresponden. Cada paso representa 5 µs de tiempo físico en este caso. Dos segundos simulados requieren 400.000 pasos después de abrir.</p>
+<p><strong>Los contactos disipan energía.</strong> Hertz determina la respuesta normal al solapamiento, Mindlin modela el contacto tangencial con historia y Tsuji aporta amortiguamiento. Se incluye fricción y se modelan las paredes con segmentos GRANSURF. La orden <code>nve/sphere</code> integra traslación y rotación. Con fricción y amortiguamiento la energía mecánica puede disminuir.</p>
+<p><strong>El inicio del experimento.</strong> Un tapón retiene el material mientras el campo permanece apagado. En B01, la energía cinética de traslación y giro, dividida por N₀mgd, debe mantenerse por debajo de 10⁻⁴ en las muestras de una ventana de 36 ms. Tras el asentamiento, se retira el tapón y se activa el campo de la condición.</p>
+<h3>Los dos fragmentos para proyectar</h3>
+<p><strong>1. LAMMPS combina contacto y magnetismo.</strong> En la entrada efectiva de H30, las líneas 44 a 46 mantienen el contacto granular entre todos los pares y asignan factores magnéticos 1 y 0 a las dos especies.</p>
+<pre><code>pair_style hybrid/overlay granular magnetic/dipole/mix ${Bo_m} ${theta_rad} ${r_cut} ${d} ${m} ${grav}
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/mix 1.0 0.0
+</code></pre>
+<p><strong>2. El complemento de C++ selecciona los pares.</strong> En el método <code>compute()</code>, las líneas 131 y 132 multiplican los factores de las dos especies. Si uno vale cero se omite el cálculo dipolar de ese par. El contacto granular sigue activo.</p>
+<pre><code class="language-cpp">const double factor = type_factor_[type[i]] * type_factor_[type[j]] * special;
+if (factor == 0.0) continue;  // Skip nonmagnetic pairs before distance/kernel work.
+</code></pre>
+<p>El archivo <code>plugin.cpp</code> registra el nombre de la interacción en LAMMPS. El complemento recibe Bo y la orientación, recorre la lista de vecinos y añade las fuerzas calculadas a cada grano.</p>
+<p>En el modelo uniforme, dos granos magnéticos alineados con el campo se atraen. Si la línea entre sus centros es perpendicular al campo, se repelen. La fuerza varía como 1/r⁴ a orientación fija y se corta a 7,5 diámetros. El número de Bond es la razón Bo = |F axial a distancia d|/(mg). En H30, dos granos magnetizables alineados a un diámetro de centro a centro se atraen con una fuerza equivalente a 30 veces el peso de uno. El ángulo se mide desde la vertical hacia abajo. V30 usa 0° y H30 usa 90°. </p>
+<h3>Cómo se conectan las campañas</h3>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Ensayo</th>
+<th>Qué modifica el código</th>
+<th>Qué permite preguntar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C0.1, sin campo</td>
+<td>Mantiene el contacto y la gravedad con la interacción magnética desactivada. Varía D/d.</td>
+<td>¿Cuánto cambia la descarga por geometría?</td>
+</tr>
+<tr>
+<td>M.I, uniforme</td>
+<td>El complemento <code>mix</code> asigna factores por especie y una dirección común. El anterior <code>fixed</code> es el antecedente para dipolos paralelos.</td>
+<td>A igual Bo, ¿qué cambia al girar el campo?</td>
+</tr>
+<tr>
+<td>M.II, fuerza F y HF</td>
+<td><code>fix addforce</code> actúa sobre los magnetizables. F aplica solo esa fuerza adicional. HF la combina con el campo uniforme horizontal H20.</td>
+<td>¿Cuánto explica una fuerza vertical prescrita?</td>
+</tr>
+<tr>
+<td>M.II, espacial S</td>
+<td><code>spatial</code> usa B(x,y) = (B₀ + Gy, Gx), momentos locales y fuerzas debidas al gradiente. Incluye la dependencia de los momentos con la posición.</td>
+<td>¿Qué cambia al variar el campo en el espacio? La equivalencia de fuerza con HF se fija en el origen.</td>
+</tr>
+<tr>
+<td>M.III, temporal</td>
+<td><code>mix/time</code> conserva la dirección e introduce Bo(t) = Bo máximo × cos²(2π f_B (t − t₀) + fase). En esta ley la interacción oscila a 2 f_B.</td>
+<td>¿Se reanuda el flujo al mantener, reducir, apagar o modular el mismo campo?</td>
+</tr>
+<tr>
+<td>M.IV, ampliación</td>
+<td>Reutiliza los complementos. Varía población, orientación, intensidad, frecuencia o tamaño según la serie. En la mezcla de tamaños, masa y momento inducido de los magnetizables escalan con el cubo del diámetro.</td>
+<td>¿Qué conclusiones se mantienen al cambiar el sistema? Los ensayos polidispersos son pilotos.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Intervención de B01.</strong> En M.III se reproduce el bloqueo bajo H30 y se cambia el protocolo a los 2 s con los contactos en memoria. Mantener H30 dejó la espera abierta durante los 5 s de seguimiento. En la otra rama, el mismo campo horizontal pasó de constante a periódico de 1 Hz, sin añadir un segundo campo. El primer descenso llegó 133 ms después del cambio y hubo otros 120 en los 100 ms siguientes. Las dos ramas comparten el estado previo. Estas cifras describen un caso de los 14 estados bloqueados emparejados. Para exigir recuperación sostenida pedimos otros 10 descensos o vaciado en 100 ms. Formar un bloqueo geométrico sin campo y aplicar después la modulación es un ensayo pendiente.</p>
+</section><section id="limites"><h2><span>04</span>Qué muestran los resultados y dónde parar</h2><div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Condición</th>
+<th align="right">Mediana del caudal activo relativo a C0</th>
+<th align="right">Con bloqueo a los 2 s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H30</td>
+<td align="right">0,610</td>
+<td align="right">14/20</td>
+</tr>
+<tr>
+<td>V30</td>
+<td align="right">0,674</td>
+<td align="right">9/20</td>
+</tr>
+<tr>
+<td>Campo espacial, Bo central = 20 y G = +0,30 T/m</td>
+<td align="right">0,614</td>
+<td align="right">7/20</td>
+</tr>
+</tbody></table></div>
+<p><strong>Conclusión para decir en voz alta.</strong> «H30 y el campo espacial dieron casi el mismo ritmo de descarga durante el flujo. A los dos segundos, en H30 seguían bloqueadas 14 preparaciones y en el campo espacial, 7. Por eso medimos por separado cuánto fluye, cuándo se detiene y cuánto tarda en volver a fluir».</p>
+<p>En cada preparación se divide el caudal activo con campo por el del control y luego se toma la mediana de esas 20 razones. H30 y V30 aíslan el cambio de orientación. H30 y el campo espacial ilustran que el caudal activo por sí solo no determina la frecuencia observada de bloqueo. Esta última comparación cambia también la configuración del campo. Los recuentos describen la muestra y no establecen por sí solos un mecanismo causal.</p>
+<h3>Cuatro definiciones para las preguntas</h3>
+<ul>
+<li><strong>Caudal medio.</strong> Saldo de cruces dividido por el tiempo observado desde la apertura hasta el vaciado o el corte.</li>
+<li><strong>Caudal activo de M.I y M.II.</strong> Se descuenta todo el intervalo sin descensos si alcanza 10 tiempos gravitacionales (76,6 ms). Se divide el saldo de cruces fuera del interior de esas pausas por el tiempo activo, conservando los extremos. El control C0.1b de la lámina 01 utiliza el saldo completo.</li>
+<li><strong>Bloqueo al corte.</strong> A los 2 s quedan granos y se acumulan al menos 50 tiempos gravitacionales (383 ms) sin descensos. La duración final de la espera está censurada. Una descarga incompleta todavía puede tener flujo.</li>
+<li><strong>Primera pausa.</strong> Jₙ es la probabilidad de que una espera alcance 50 t_g antes de que bajen n granos distintos, aunque el flujo se recupere después. Si al corte no se observó la pausa ni se alcanzó la meta, la observación está censurada. Los umbrales son convenciones del análisis. En B01, t_g = √(d/g) ≈ 7,66 ms.</li>
+</ul>
+<h3>Límites que sí deben oírse en la charla</h3>
+<ol>
+<li><strong>Geometría y material.</strong> Los centros se mueven en XY, pero conservamos masa e inercia de esferas 3D. En el caso base, las especies tienen igual diámetro y densidad. Un 50 % de partículas magnetizables por número no reproduce automáticamente una mezcla real de arena y hierro al 50 % en masa.</li>
+<li><strong>Magnetismo idealizado.</strong> Los momentos siguen el campo prescrito. Se omiten magnetización mutua, histéresis, saturación y torque magnético mecánico. Un grupo de granos próximos no demuestra que un arco soporte carga.</li>
+<li><strong>Resolución y estadística.</strong> En la prueba N4, 5 µs y 0,2 µs coincidieron en el desenlace de 16/16 comparaciones, pero solo en 7 de las 15 comparaciones con caudal de referencia suficiente el caudal medio quedó dentro del 2 %. La prueba cubrió ocho condiciones y dos semillas. Falta repetir la convergencia en Bo altos y en polidispersidad. Una corrida ilustra el mecanismo de conteo y las preparaciones independientes sustentan las proporciones.</li>
+</ol>
+<p>Una simulación interrumpida o con fallo numérico queda fuera del conteo de bloqueos físicos. El vaciado exige que no queden centros en o por encima del plano de la abertura.</p>
+<p><strong>Para el respaldo técnico.</strong> Revisamos identidad y tipo, radio y masa, balance entre partículas presentes y recogidas, saltos de registro, solapamientos muestreados y campo programado frente al registrado. En dos V30 de 3.600 granos hubo cruces fuera de la abertura. Al incluirlos como prueba de sensibilidad no cambiaron el saldo, la primera pausa ni el bloqueo al corte. La coincidencia del campo registrado se complementa con pruebas de fuerza entre partículas.</p>
+</section><section id="mapa"><h2><span>05</span>Dónde revisar cada decisión</h2><p>Las rutas son relativas a la copia de trabajo. <strong>DEM</strong> corresponde a <code>lammps/reloj/2d/</code> dentro del repositorio. <strong>Campañas</strong> corresponde a <code>DEM/resultados/campana_estadistica_01/</code>. <strong>Estudio</strong> corresponde a la carpeta de trabajo <code>2027 Problema IPT 1/</code>, externa al repositorio. Los números de línea se refieren a los archivos locales revisados el 14 de diciembre de 2026.</p>
+<button id="abrir" aria-expanded="false">Desplegar los siete apartados</button><details id="fuente-1"><summary>01. Preparación y comparación</summary><p>Se puede reconstruir la lógica del diseño empezando por el manifiesto. Para conocer los valores efectivos de B01 hay que mirar el registro de la corrida.</p>
+<ul>
+<li>Campañas · <code>uniform_constant_overnight/manifest.csv</code>. Una fila por preparación y condición. Las filas B01 enlazan el control reutilizado y las ramas magnéticas.</li>
+<li>Campañas · <code>control_estadistico_C01/run_c01.py</code>. placement() y species(), líneas 49–80. Posiciones y especies tienen semillas separadas.</li>
+<li>DEM · <code>scripts/generar_geometria.py</code>. main(), líneas 17–27. Construye los segmentos de las paredes y distingue el archivo visual.</li>
+<li>Campañas · <code>uniform_constant_overnight/launch.py</code>. prepare(), render() y run_case(), líneas 108–226. Generación, ejecución, verificación de estado y detector.</li>
+<li>Campañas · <code>uniform_constant_overnight/runs/B01_H30_try01/run.json</code>. Valores físicos, cadencias, línea de ejecución, tiempos y balance observados.</li>
+</ul>
+<p>launch.py (líneas 203 a 206)</p>
+<pre><code class="language-python">digest = campaign.digest(folder/&quot;estados/asentado.dump&quot;)
+row[&quot;settled_sha256&quot;] = digest
+assert not expected or digest == expected, &quot;Settled state does not match the preparation control&quot;
+assert int(present)+int(removed)==1200 and 0&lt;=int(above)&lt;=int(present)
+</code></pre>
+</details><details id="fuente-2"><summary>02. El archivo que realmente lee LAMMPS</summary><p>La plantilla cambia según la condición. En una auditoría se lee la entrada generada junto con las variables que Python pasó al ejecutable.</p>
+<ul>
+<li>DEM · <code>inputs/campana_mezcla_paso7_3.in</code>. Plantilla común, anterior a las adaptaciones de las campañas estadísticas.</li>
+<li>Campañas · <code>inputs/parametrizar.py</code>. render_input(), líneas 10–86. Elige el estilo de par, ajusta el corte de vaciado y configura los registros.</li>
+<li>Campañas · <code>uniform_constant_overnight/runs/B01_H30_try01/input.in</code>. Líneas 43–63 para las interacciones, 86–107 para el asentamiento y la apertura, 112–148 para las mediciones y el colector.</li>
+<li>Campañas · <code>uniform_constant_overnight/runs/B01_H30_try01/logs/lammps.log</code>. Buscar FIELD_ACTIVATED, PRIMARY_CUTOFF y FIN_DESCARGA para contrastar la entrada con la ejecución.</li>
+</ul>
+<p>input.in (líneas 58 a 63)</p>
+<pre><code>fix paredes grains surface/global input mol tolva model 1 1 granular ${gran} model 2 1 granular ${gran} neighbor nsq
+fix gravedad grains gravity ${grav} vector 0 -1 0
+fix integracion grains nve/sphere
+fix plano grains enforce2d
+fix tapon grains wall/gran granular ${gran} yplane 0.0 NULL
+timestep ${dt}
+</code></pre>
+<p>input.in (líneas 102 a 107)</p>
+<pre><code>variable t0 equal ${now}
+variable opening_step equal $(step)
+variable elapsed equal time-v_t0
+unfix tapon
+pair_coeff * * magnetic/dipole/mix activate
+print &quot;FIELD_ACTIVATED step=$(step) time=$(time) Bo_m=${Bo_m} theta_deg=${theta_deg}&quot;
+</code></pre>
+</details><details id="fuente-3"><summary>03. El motor y el complemento uniforme</summary><p>En la charla basta explicar el bucle de integración. Para revisar su implementación se puede seguir la llamada a compute() desde el motor hasta el par magnético.</p>
+<ul>
+<li>Repositorio · <code>herramientas/lammps_30Sep2026_source/src/verlet.cpp</code>. Verlet::run(), líneas 229–356. Secuencia de un paso de tiempo.</li>
+<li>Repositorio · <code>herramientas/lammps_30Sep2026_source/src/fix_nve_sphere.cpp</code>. initial_integrate() y final_integrate(), líneas 98 y 276. Velocidades, posiciones y rotación.</li>
+<li>DEM · <code>plugins/magnetic_dipole_fixed/pair_magnetic_dipole_fixed.cpp</code>. Estilo original de dipolos paralelos, compute() en la línea 106.</li>
+<li>DEM · <code>plugins/magnetic_dipole_mix/plugin.cpp</code>. Registro del estilo magnetic/dipole/mix, líneas 7–20.</li>
+<li>DEM · <code>plugins/magnetic_dipole_mix/pair_magnetic_dipole_mix.cpp</code>. settings() fija escala y orientación, coeff() define los tipos, compute() acumula las fuerzas.</li>
+<li>DEM · <code>plugins/magnetic_dipole_mix/test_mixture_pairs.in</code>. Prueba con pares pequeños para separar contacto y magnetismo.</li>
+</ul>
+<p>pair_magnetic_dipole_mix.cpp (líneas 50 a 52)</p>
+<pre><code class="language-cpp">cm_ = 0.5 * bo_ * mass_ * gravity_ * std::pow(diameter_, 4);
+bx_ = std::sin(theta_);
+by_ = -std::cos(theta_);
+</code></pre>
+<p>pair_magnetic_dipole_mix.cpp (líneas 140 a 150)</p>
+<pre><code class="language-cpp">const double invr = 1.0 / std::sqrt(rsq);
+const double q = bx_*dx + by_*dy;
+const double a = 1.0 - 5.0*q*q/rsq;
+const double scale = factor * cm_ * invr*invr*invr*invr*invr;
+const double fx = scale * (a*dx + 2.0*q*bx_);
+const double fy = scale * (a*dy + 2.0*q*by_);
+const double fz = scale * a*dz;
+f[i][0] += fx; f[i][1] += fy; f[i][2] += fz;
+if (newton_pair || j &lt; nlocal) {
+  f[j][0] -= fx; f[j][1] -= fy; f[j][2] -= fz;
+}
+</code></pre>
+</details><details id="fuente-4"><summary>04. Gradiente e intervención temporal</summary><p>El gradiente espacial actúa sobre cada grano y modifica la interacción de los pares. El caso periódico actualiza la intensidad usando el tiempo físico del motor.</p>
+<ul>
+<li>Campañas · <code>gradient_mii/run_mii.py</code>. setup() organiza los controles y tratamientos F, HF y S.</li>
+<li>Campañas · <code>inputs/parametrizar.py</code>. Líneas 73–79. Fuerza externa adicional solo para magnetizables en F y HF.</li>
+<li>DEM · <code>plugins/magnetic_dipole_spatial/pair_magnetic_dipole_spatial.cpp</code>. Líneas 133–155 para la fuerza externa y 156–198 para pares y dependencia espacial.</li>
+<li>DEM · <code>plugins/magnetic_dipole_mix_time/pair_magnetic_dipole_mix_time.cpp</code>. Líneas 128–134. El cuadrado de la onda multiplica la amplitud dipolar.</li>
+<li>Campañas · <code>temporal_miii/run_miii.py</code>. render(), líneas 99–135. Cambia la condición en la misma trayectoria tras verificar el bloqueo.</li>
+<li>Campañas · <code>temporal_miii/analyze_miii.py</code>. intervention(), líneas 53–86. Primer descenso, seguimiento y recuperación sostenida.</li>
+<li>Campañas · <code>temporal_miii/report/intervenciones.csv</code>. B01_keep y B01_P1. Comparar prestate_sha256, first_recovery_s y first_censored.</li>
+</ul>
+<p>pair_magnetic_dipole_spatial.cpp (líneas 137 a 140)</p>
+<pre><code class="language-cpp">const double bx = b0_ + g*x[i][1];
+const double by = g*x[i][0];
+f[i][0] += a*alpha_*g*by;
+f[i][1] += a*alpha_*g*bx;
+</code></pre>
+<p>pair_magnetic_dipole_mix_time.cpp (líneas 132 a 134)</p>
+<pre><code class="language-cpp">const double physical_time = update-&gt;atime + (update-&gt;ntimestep - update-&gt;atimestep) * update-&gt;dt;
+const double wave = periodic_ ? std::cos(2.0 * std::acos(-1.0) * frequency_ * (physical_time - time_origin_) + phase_) : 1.0;
+const double cm_now = cm_ * wave * wave;
+</code></pre>
+</details><details id="fuente-5"><summary>05. Cruces, balance y figuras</summary><p>Para rehacer el ejemplo sin ejecutar el motor, filtrar el CSV de cruces por particle_id = 1151 y ordenar por time_s. Al contar toda la corrida, conservar solo los cruces dentro de la abertura.</p>
+<ul>
+<li>DEM · <code>scripts/detectar_cruces.py</code>. detect(), líneas 47–88. Interpola el cruce, comprueba el ancho y conserva el primer descenso por ID.</li>
+<li>Campañas · <code>uniform_constant_overnight/runs/B01_H30_try01/datos/eventos_cruce.csv</code>. Tiempo, identificación, sentido, primer cruce y pertenencia a la abertura.</li>
+<li>Campañas · <code>uniform_constant_overnight/runs/B01_H30_try01/datos/detector.json</code>. Resumen de eventos, imágenes perdidas y cadencia de muestreo.</li>
+<li>DEM · <code>scripts/instrumentation/data.py</code>. final_balance(), desde la línea 184. Balance de presentes y recogidos.</li>
+<li>Campañas · <code>uniform_constant_overnight/analyze.py</code>. summarize(), líneas 23–126. Umbrales, tiempo activo, censura y primera pausa.</li>
+<li>Campañas · <code>uniform_constant_overnight/report/realizations.csv</code>. Filas B01_C0, B01_H30 y B01_V30.</li>
+<li>Campañas · <code>gradient_mii/report/realizaciones.csv</code>. Controles y gradientes por preparación.</li>
+<li>Estudio · <code>analisis_20261210_final/consolidar.py</code>. Líneas 308–328. Razones emparejadas y recuentos de bloqueo.</li>
+<li>Estudio · <code>analisis_20261210_final/comparacion_campos.csv</code>. Tabla que respalda los tres contrastes del cierre.</li>
+</ul>
+<p>detectar_cruces.py (líneas 66 a 78)</p>
+<pre><code class="language-python">y0, y1 = before[1], values[1]
+if y0 &gt; 0 and y1 &lt;= 0:
+    direction = &#39;descendente&#39;
+elif y0 &lt;= 0 and y1 &gt; 0:
+    direction = &#39;ascendente&#39;
+else:
+    continue
+alpha = y0 / (y0-y1)
+crossing = before + alpha*(values-before)
+events.append({&#39;time_s&#39;: (previous_step+alpha*(step-previous_step))*DT-t0,
+               &#39;particle_id&#39;: ident, &#39;direction&#39;: direction,
+               &#39;x_cross_m&#39;: float(crossing[0]), &#39;vx_m_s&#39;: float(crossing[2]),
+               &#39;vy_m_s&#39;: float(crossing[3]), &#39;in_opening&#39;: bool(abs(crossing[0]) &lt;= OPENING/2)})
+</code></pre>
+<p>detectar_cruces.py (líneas 80 a 87)</p>
+<pre><code class="language-python">events.sort(key=lambda e: (e[&#39;time_s&#39;], e[&#39;particle_id&#39;], e[&#39;direction&#39;]))
+seen = set()
+for number, e in enumerate(events, 1):
+    first = e[&#39;direction&#39;] == &#39;descendente&#39; and e[&#39;in_opening&#39;] and e[&#39;particle_id&#39;] not in seen
+    if first:
+        seen.add(e[&#39;particle_id&#39;])
+    e[&#39;event_id&#39;] = number
+    e[&#39;first_crossing&#39;] = first
+</code></pre>
+</details><details id="fuente-6"><summary>06. Sensibilidad numérica y M.IV</summary><p>Comprobar que una corrida terminó correctamente es una pregunta distinta de comprobar la precisión de cada observable.</p>
+<ul>
+<li>Campañas · <code>analisis/N4/REPORT.md</code>. Comparaciones de paso de integración y de frecuencia de muestreo.</li>
+<li>Estudio · <code>refuerzo_MIV_20261211/run_miv.py</code>. plan(), prepare() y run_case(). Las líneas 96–125 asignan tamaños, masas y factores magnéticos.</li>
+<li>Estudio · <code>refuerzo_MIV_20261211/analizar_miv.py</code>. overlaps(), physical_metrics() y survival() comprueban la geometría y separan eventos, censura y agotamiento.</li>
+<li>Estudio · <code>refuerzo_MIV_20261211/INFORME_MIV.md</code>. 128 realizaciones válidas de 128. Convergencia adicional pendiente en condiciones exigentes.</li>
+<li>Estudio · <code>output/pdf/Auditoria_cruces_V30.csv</code>. Sensibilidad a los cruces exteriores en las dos corridas V30 de 3.600 granos.</li>
+</ul>
+</details><details id="fuente-7"><summary>07. Recursos para la futura presentación</summary><p>Reservar el video para ilustrar el flujo. Para los instantes exactos conviene usar el registro de cruces. Las trayectorias y los PDF están en el archivo de trabajo y no se incluyen en este plan.</p>
+<ul>
+<li>Campañas · <code>uniform_constant_overnight/runs/B01_H30_try01/dumps/granos.dump.gz</code>. H30. Alinear la apertura con el origen de la descarga.</li>
+<li>Campañas · <code>uniform_constant_overnight/runs/B01_V30_try01/dumps/granos.dump.gz</code>. V30. Usar la misma escala, encuadre y velocidad que en H30.</li>
+<li>Campañas · <code>temporal_miii/runs/B01_P1_try01/dumps/granos.dump.gz</code>. Rama de 1 Hz. Marcar la intervención a los 2 s de descarga.</li>
+<li>Estudio · <code>output/pdf/Avances_IPT2027_flujo_bloqueo_y_trampas.pdf</code>. Reutilizar la lámina 04 y guardar A1–A3 para preguntas.</li>
+<li>Estudio · <code>output/pdf/Guia_IPT2027_mediciones_y_preguntas.pdf</code>. Consultar cómo se calcula cada magnitud y qué se puede comparar con el experimento.</li>
+</ul>
+</details><h3>Acceso y material de consulta</h3>
+<p><strong>Formato para el equipo.</strong> Dejar juntos el PDF de la futura charla, el MP4 y la guía HTML. El equipo podrá leer esta última sin instalar LAMMPS ni acceder al repositorio. Para mantenerla al día, conservar también la versión en Markdown. Al compartir una revisión conviene identificar la fecha del análisis y la versión del código.</p>
+<p>La copia local de <code>origin/main</code> revisada en <code>9ff80678</code> contiene las fuentes de los complementos fijo, de mezcla y espacial. La plantilla y el detector locales tienen diferencias con esa referencia. La campaña estadística y el complemento temporal no aparecen en ese árbol. M.IV está en la carpeta externa. Esta guía incluye extractos de lectura y datos seleccionados para consultar sin conexión. Reproducir las corridas requiere además los archivos locales, el motor y los complementos compatibles.</p>
+<p><strong>Documentación técnica de LAMMPS.</strong> <a href="https://docs.lammps.org/Developer_flow.html">Ciclo de integración</a>, <a href="https://docs.lammps.org/fix_nve_sphere.html">integración de esferas</a>, <a href="https://docs.lammps.org/pair_granular.html">contacto granular</a> y <a href="https://docs.lammps.org/pair_hybrid.html">suma de interacciones</a>. El registro de B01 identifica LAMMPS del 30 de septiembre de 2026, actualización 1. El manual en línea puede corresponder a otra versión.</p>
+</section></main>
+<footer><div class="wrap"><span>Guion técnico y guía del código · 14 de diciembre de 2026</span><a href="#inicio">Volver al inicio ↑</a></div></footer>
+<script>
+const times={10:[30,60,90,90,90,120,120],12:[60,90,120,90,120,120,120],15:[60,120,150,120,150,150,150]}
+const format=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+const buttons=[...document.querySelectorAll('[data-min]')]
+function choose(n){
+ let t=0
+ document.querySelectorAll('#guion tbody tr').forEach((row,i)=>{let start=t;t+=times[n][i];row.cells[0].textContent=format(start)+'–'+format(t)})
+ document.getElementById('total').textContent='7 láminas · '+(t/60)+' minutos'
+ buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.min)===n))
+ document.querySelectorAll('[data-tip]').forEach(p=>p.hidden=n!==12 && Number(p.dataset.tip)!==n)
+}
+buttons.forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.min))))
+choose(12)
+const groups=[...document.querySelectorAll('details')], action=document.getElementById('abrir')
+function reflect(){const full=groups.every(g=>g.open);action.textContent=full?'Cerrar los siete apartados':'Desplegar los siete apartados';action.setAttribute('aria-expanded',full)}
+action.addEventListener('click',()=>{const full=groups.every(g=>g.open);groups.forEach(g=>g.open=!full);reflect()})
+groups.forEach(g=>g.addEventListener('toggle',reflect))
+let saved
+window.addEventListener('beforeprint',()=>{saved=groups.map(g=>g.open);groups.forEach(g=>g.open=true)})
+window.addEventListener('afterprint',()=>{if(saved)groups.forEach((g,i)=>g.open=saved[i])})
+</script></body></html>

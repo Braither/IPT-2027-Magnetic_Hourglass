@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(magnetic_dipole_fixed LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+add_library(magnetic_dipole_fixed MODULE plugin.cpp pair_magnetic_dipole_fixed.cpp)
+target_include_directories(magnetic_dipole_fixed PRIVATE "${LAMMPS_SOURCE_DIR}/src" "${LAMMPS_SOURCE_DIR}/src/STUBS")
+set_target_properties(magnetic_dipole_fixed PROPERTIES PREFIX "" SUFFIX ".dylib")
+target_link_options(magnetic_dipole_fixed PRIVATE "-undefined" "dynamic_lookup")

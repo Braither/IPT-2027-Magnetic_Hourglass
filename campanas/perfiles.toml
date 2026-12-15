@@ -1,0 +1,228 @@
+# Once used, a profile ID identifies an immutable configuration.
+[physical.reloj_d0575_f50_v1]
+dimension = 2
+grain_diameter_m = 0.000575
+density_kg_m3 = 7870.0
+N_initial = 1200
+N_magnetic_initial = 600
+gravity_m_s2 = 9.81
+young_Pa = 5e7
+poisson = 0.3
+restitution = 0.5
+friction = 0.5
+contact = "Hertz–Mindlin–Tsuji"
+walls = "GRANSURF"
+semiangle_deg = 30.0
+hopper_height_m = 0.03
+outlet_y_m = 0.0
+box_x_m = [-0.041, 0.041]
+box_y_m = [-0.100, 0.030]
+box_z_m = [-0.0005, 0.0005]
+fill_y_m = [0.000575, 0.0297125]
+fill_min_spacing_d = 1.02
+fill_primary_maxtry = 2000
+fill_extra_maxtry = 200000
+extra_fill_seed = 812026
+assignment_seed = 73026
+cutoff_d = 7.5
+neighbor_skin_m = 0.0001
+spatial_Bond_origin = 10.0
+mu0_H_m = 1.2566370614359173e-6
+
+[integration.production_fast_v1]
+dt_s = 5e-6
+mpi_ranks = 1
+omp_threads = 1
+newton_pair = false
+
+[integration.production_precision_v1]
+dt_s = 1e-6
+mpi_ranks = 1
+omp_threads = 1
+newton_pair = false
+
+[integration.reference_fine_v1]
+dt_s = 2e-7
+mpi_ranks = 1
+omp_threads = 1
+newton_pair = false
+
+[instrument.instrument_fine_v1]
+crossing_period_s = 1e-5
+global_period_s = 0.0005
+local_period_s = 0.0002
+field_period_s = 0.0005
+crossing_halfwidth_d = 2
+
+[instrument.instrument_medium_v1]
+crossing_period_s = 0.0001
+global_period_s = 0.0005
+local_period_s = 0.0002
+field_period_s = 0.0005
+crossing_halfwidth_d = 2
+
+[instrument.instrument_compact_v1]
+crossing_period_s = 0.001
+global_period_s = 0.0005
+local_period_s = 0.0002
+field_period_s = 0.0005
+crossing_halfwidth_d = 2
+
+[output.compact]
+near_dump = false
+global_dump = false
+save_full_trajectory = false
+retain_crossing_dump = true
+compression = "gzip"
+
+[output.diagnostic]
+near_dump = true
+global_dump = true
+global_period_s = 0.010
+save_full_trajectory = false
+retain_crossing_dump = true
+compression = "gzip"
+
+[output.visual]
+near_dump = true
+global_dump = true
+global_period_s = 0.002
+save_full_trajectory = true
+retain_crossing_dump = true
+compression = "gzip"
+
+[observation.h2s_reinicio_v1]
+horizon_s = 2.0
+flow_block_s = 0.005
+settle_window_s = 0.036
+settle_windows_max = 25
+settle_max_Kstar = 1e-4
+exhaustion_above_lt = 20
+collector_y_m = -0.040
+pause_thresholds_tg = [0.5, 1, 2, 5, 10, 50]
+collective_fraction_edges = [0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.30]
+report_horizons_s = [0.1, 0.2, 0.3, 0.5, 1.0, 2.0]
+count_window_s = [0.005, 0.010, 0.020]
+
+[observation.h2s_zero_above_v2]
+horizon_s = 2.0
+flow_block_s = 0.005
+settle_window_s = 0.036
+settle_windows_max = 25
+settle_max_Kstar = 1e-4
+exhaustion_above_lt = 1
+collector_y_m = -0.040
+pause_thresholds_tg = [0.5, 1, 2, 5, 10, 50]
+collective_fraction_edges = [0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.30]
+report_horizons_s = [0.1, 0.2, 0.3, 0.5, 1.0, 2.0]
+count_window_s = [0.005, 0.010, 0.020]
+
+[acceptance]
+production_fast_v1 = "PENDING"
+production_precision_v1 = "PENDING"
+reference_fine_v1 = "PENDING"
+instrument_fine_v1 = "PENDING"
+instrument_medium_v1 = "PENDING"
+instrument_compact_v1 = "PENDING"
+# Update acceptance decisions after evaluating the evidence.
+accepted_fast_observables = []
+accepted_fast_conditions = []
+accepted_instrument_observables = []
+accepted_instrument_profiles = []
+
+[resources]
+engine_version = "LAMMPS 30 Sep 2026 Update 1"
+lammps = "motor/lmp"
+mix_plugin = "simulacion/plugins/magnetic_dipole_mix/build-release/magnetic_dipole_mix.dylib"
+spatial_plugin = "simulacion/plugins/magnetic_dipole_spatial/build-release/magnetic_dipole_spatial.dylib"
+time_plugin = "simulacion/plugins/magnetic_dipole_mix_time/build-release/magnetic_dipole_mix_time.dylib"
+source_input = "simulacion/inputs/campana_mezcla_paso7_3.in"
+geometry = "simulacion/scripts/generar_geometria.py"
+detector = "simulacion/scripts/detectar_cruces.py"
+type_map = "campanas/inputs/asignacion/N1200_Nm600_seed73026_set_types.in"
+species_csv = "campanas/inputs/asignacion/N1200_Nm600_seed73026.csv"
+master_registry = "campanas/inputs/registro_historico.csv"
+audit_schemas = "campanas/inputs/esquemas"
+temporal_study = "resultados/paso_temporal"
+
+[budget]
+# Per-run planning values from the pilot. Full-discharge costs will be measured in N1.
+wall_s_fast_ordinary = [25.09, 55.50]
+wall_s_precision_ordinary = [80.30, 170.58]
+wall_s_fine_ordinary = [373.74, 853.0]
+wall_s_fast_horizon = [60, 145]
+wall_s_precision_horizon = [195, 445]
+wall_s_fine_horizon = [960, 2200]
+storage_MB_compact = [2, 10]
+storage_MB_diagnostic = [45, 120]
+storage_MB_visual = [55, 150]
+
+[design]
+physical = "reloj_d0575_f50_v1"
+observation = "h2s_zero_above_v2"
+seeds = [2026, 2027, 2028, 2029, 2030]
+consolidation_seeds = [2026, 2027]
+consolidation_instrument = "instrument_fine_v1"
+production_instrument = "instrument_compact_v1"
+# The four 2027 references ended under the legacy stopping rule.
+reuse_observation = "h2s_reinicio_v1"
+reuse_seed = 2027
+reuse_cases = { A01 = "C0_D6", A03 = "MH10_D6" }
+reuse_source_steps = { production_fast_v1 = "dt5us", production_precision_v1 = "dt1us" }
+diagnostic_cases = ["A01","A03","A05","A06","B05","B06","B07","B08","C02","C05"]
+diagnostic_seed = 2028
+visual_cases = ["A03","A06","B05","C02"]
+visual_seed = 2030
+conditions = [
+  { id="A01", dd=6, field="none", bo=0, consolidation="N1" },
+  { id="A02", dd=6, field="uniform", bo=5, theta=90, control="A01" },
+  { id="A03", dd=6, field="uniform", bo=10, theta=90, control="A01", consolidation="N1" },
+  { id="A04", dd=6, field="uniform", bo=10, theta=0, control="A01" },
+  { id="A05", dd=4.5, field="none", bo=0, consolidation="N3" },
+  { id="A06", dd=4.5, field="uniform", bo=10, theta=90, control="A05", consolidation="N3" },
+  { id="A07", dd=4.5, field="uniform", bo=10, theta=0, control="A05" },
+  { id="B01", dd=6, field="force_only", bo=0, equivalent_gradient=-0.1, control="A01" },
+  { id="B02", dd=6, field="force_only", bo=0, equivalent_gradient=0.1, control="A01" },
+  { id="B03", dd=6, field="uniform_force", bo=10, theta=90, equivalent_gradient=-0.1, control="A03" },
+  { id="B04", dd=6, field="uniform_force", bo=10, theta=90, equivalent_gradient=0.1, control="A03" },
+  { id="B05", dd=6, field="spatial", bo=10, theta=90, gradient=-0.1, control="A03", consolidation="N2" },
+  { id="B06", dd=6, field="spatial", bo=10, theta=90, gradient=0.1, control="A03", consolidation="N2" },
+  { id="B07", dd=4.5, field="spatial", bo=10, theta=90, gradient=-0.1, control="A06" },
+  { id="B08", dd=4.5, field="spatial", bo=10, theta=90, gradient=0.1, control="A06" },
+  { id="C01", dd=6, field="periodic", bo_max=20, theta=90, frequency=5, phase=0, control="A03" },
+  { id="C02", dd=6, field="periodic", bo_max=20, theta=90, frequency=10, phase=0, control="A03", consolidation="N3" },
+  { id="C03", dd=6, field="periodic", bo_max=20, theta=90, frequency=25, phase=0, control="A03" },
+  { id="C04", dd=6, field="periodic", bo_max=10, theta=90, frequency=10, phase=0, control="A02" },
+  { id="C05", dd=4.5, field="periodic", bo_max=20, theta=90, frequency=10, phase=0, control="A06", consolidation="N3" },
+]
+
+# N3 narrow-outlet insertion profile verified for seeds 2026 and 2027.
+[physical.reloj_d0575_f50_narrow_fill_v1]
+dimension = 2
+grain_diameter_m = 0.000575
+density_kg_m3 = 7870.0
+N_initial = 1200
+N_magnetic_initial = 600
+gravity_m_s2 = 9.81
+young_Pa = 5e7
+poisson = 0.3
+restitution = 0.5
+friction = 0.5
+contact = "Hertz–Mindlin–Tsuji"
+walls = "GRANSURF"
+semiangle_deg = 30.0
+hopper_height_m = 0.03
+outlet_y_m = 0.0
+box_x_m = [-0.041, 0.041]
+box_y_m = [-0.100, 0.030]
+box_z_m = [-0.0005, 0.0005]
+fill_y_m = [0.0002875, 0.0297125]
+fill_min_spacing_d = 1.0
+fill_primary_maxtry = 2000
+fill_extra_maxtry = 2000000
+extra_fill_seed = 812026
+assignment_seed = 73026
+cutoff_d = 7.5
+neighbor_skin_m = 0.0001
+spatial_Bond_origin = 10.0
+mu0_H_m = 1.2566370614359173e-6

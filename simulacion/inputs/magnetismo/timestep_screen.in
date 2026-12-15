@@ -1,0 +1,40 @@
+# Short timestep screen at Bo_m=5 from an identical saved dense state.
+# Required variables: plugin state state_step wall dump d m E g Bo theta cutoff dt steps
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+neighbor 0.0001 bin
+neigh_modify delay 0
+region box block -0.041 0.041 -0.100 0.030 -0.0005 0.0005 units box
+create_box 1 box
+read_dump ${state} ${state_step} x y vx vy box no add keep
+group grains type 1
+set group grains diameter ${d}
+set group grains density 7870.0
+variable tang equal tan(PI/6)
+variable gran string "hertz/material ${E} 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+molecule tolva ${wall}
+variable theta_rad equal ${theta}*PI/180.0
+pair_style hybrid/overlay granular magnetic/dipole/fixed ${Bo} ${theta_rad} ${cutoff} ${d} ${m} ${g}
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/fixed
+fix paredes grains surface/global input mol tolva model 1 1 granular ${gran} neighbor nsq
+fix gravedad grains gravity ${g} vector 0 -1 0
+fix integracion grains nve/sphere
+fix plano grains enforce2d
+timestep ${dt}
+compute kt grains ke
+compute kr grains erotate/sphere
+variable vsq atom vx*vx+vy*vy
+compute vmax grains reduce max v_vsq
+thermo 1000
+thermo_style custom step time atoms c_kt c_kr c_vmax
+thermo_modify lost error
+timer full
+run ${steps}
+write_dump grains custom ${dump} id type x y vx vy omegaz radius mass modify sort id

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(magnetic_dipole_spatial LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+add_library(magnetic_dipole_spatial MODULE plugin.cpp pair_magnetic_dipole_spatial.cpp)
+target_include_directories(magnetic_dipole_spatial PRIVATE "${LAMMPS_SOURCE_DIR}/src" "${LAMMPS_SOURCE_DIR}/src/STUBS")
+target_compile_options(magnetic_dipole_spatial PRIVATE -O3 -DNDEBUG)
+target_link_options(magnetic_dipole_spatial PRIVATE "-undefined" "dynamic_lookup")
+set_target_properties(magnetic_dipole_spatial PROPERTIES PREFIX "" SUFFIX ".dylib")

@@ -1,0 +1,24 @@
+seed = 2026
+field_sampling_s = 0.00005
+upper_box_m = 0.060
+upper_escape_y_m = 0.040
+narrow_min_spacing_d = 1.0
+narrow_maxtries = 2000000
+
+# Run the controls first, then exercise the two other plugins before the uniform sweep.
+conditions = [
+  { id="E01", dd=4.5, field="none", bo=0 },
+  { id="E02", dd=7, field="none", bo=0 },
+  { id="E11", dd=6, field="spatial", bo=10, theta=90, gradient=-1.0, control="A03_D6_H10_f50_seed2026_dt5us" },
+  { id="E12", dd=6, field="spatial", bo=10, theta=90, gradient=1.0, control="A03_D6_H10_f50_seed2026_dt5us" },
+  { id="E13", dd=6, field="periodic", bo_max=20, theta=90, frequency=0.1, phase=0, control="A03_D6_H10_f50_seed2026_dt5us" },
+  { id="E14", dd=6, field="periodic", bo_max=20, theta=90, frequency=200, phase=0, control="A03_D6_H10_f50_seed2026_dt5us" },
+  { id="E03", dd=4.5, field="uniform", bo=20, theta=90, control="E01" },
+  { id="E04", dd=4.5, field="uniform", bo=20, theta=0, control="E01" },
+  { id="E05", dd=4.5, field="uniform", bo=30, theta=90, control="E01" },
+  { id="E06", dd=4.5, field="uniform", bo=30, theta=0, control="E01" },
+  { id="E07", dd=7, field="uniform", bo=20, theta=90, control="E02" },
+  { id="E08", dd=7, field="uniform", bo=20, theta=0, control="E02" },
+  { id="E09", dd=7, field="uniform", bo=30, theta=90, control="E02" },
+  { id="E10", dd=7, field="uniform", bo=30, theta=0, control="E02" },
+]

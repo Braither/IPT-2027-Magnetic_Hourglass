@@ -1,0 +1,36 @@
+# Two-sphere runtime gate test. Run from workspace root; pass -var plugin ...
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+region box block -0.002 0.002 -0.002 0.002 -0.0005 0.0005 units box
+create_box 1 box
+create_atoms 1 single -0.00024 0.0 0.0 units box
+create_atoms 1 single 0.00024 0.0 0.0 units box
+group grains type 1
+set group grains diameter 0.0005
+set group grains density 7870.0
+set atom 1 vy -0.001
+set atom 2 vy 0.001
+neighbor 0.0001 bin
+neigh_modify delay 0
+variable gran string "hertz/material 5.0e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_style hybrid/overlay granular magnetic/dipole/fixed ${Bo_m} 1.5707963267948966 0.00375 0.0005 5.150903e-7 9.81
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/fixed
+pair_coeff * * magnetic/dipole/fixed deactivate
+fix integracion grains nve/sphere
+fix plano grains enforce2d
+timestep 2.0e-7
+run 100
+write_dump grains custom ${out}/activation_off.dump id x y z fx fy fz tqx tqy tqz modify sort id format float %.16g
+run 0
+write_dump grains custom ${out}/activation_off_run0.dump id x y z fx fy fz tqx tqy tqz modify sort id format float %.16g
+pair_coeff * * magnetic/dipole/fixed activate
+run 0
+write_dump grains custom ${out}/activation_on.dump id x y z fx fy fz tqx tqy tqz modify sort id format float %.16g
+print "RUNTIME_ACTIVATION_TEST_COMPLETE step=$(step)"

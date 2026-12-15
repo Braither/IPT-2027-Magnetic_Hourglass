@@ -1,0 +1,118 @@
+{
+  "physical": {
+    "dimension": 2,
+    "grain_diameter_m": 0.000575,
+    "density_kg_m3": 7870.0,
+    "N_initial": 1200,
+    "N_magnetic_initial": 600,
+    "gravity_m_s2": 9.81,
+    "young_Pa": 50000000.0,
+    "poisson": 0.3,
+    "restitution": 0.5,
+    "friction": 0.5,
+    "contact": "Hertz–Mindlin–Tsuji",
+    "walls": "GRANSURF",
+    "semiangle_deg": 30.0,
+    "hopper_height_m": 0.03,
+    "outlet_y_m": 0.0,
+    "box_x_m": [
+      -0.041,
+      0.041
+    ],
+    "box_y_m": [
+      -0.1,
+      0.06
+    ],
+    "box_z_m": [
+      -0.0005,
+      0.0005
+    ],
+    "fill_y_m": [
+      0.000575,
+      0.0297125
+    ],
+    "fill_min_spacing_d": 1.02,
+    "fill_primary_maxtry": 2000,
+    "fill_extra_maxtry": 200000,
+    "extra_fill_seed": 812026,
+    "assignment_seed": 73026,
+    "cutoff_d": 7.5,
+    "neighbor_skin_m": 0.0001,
+    "spatial_Bond_origin": 10.0,
+    "mu0_H_m": 1.2566370614359173e-06,
+    "prepared_placements": true
+  },
+  "observation": {
+    "horizon_s": 2.0,
+    "flow_block_s": 0.005,
+    "settle_window_s": 0.036,
+    "settle_windows_max": 25,
+    "settle_max_Kstar": 0.0001,
+    "exhaustion_above_lt": 1,
+    "collector_y_m": -0.04,
+    "pause_thresholds_tg": [
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      50
+    ],
+    "collective_fraction_edges": [
+      0.85,
+      0.75,
+      0.65,
+      0.55,
+      0.45,
+      0.35,
+      0.3
+    ],
+    "report_horizons_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "count_window_s": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "upper_escape_y_m": 0.04
+  },
+  "instrument": {
+    "crossing_period_s": 0.0001,
+    "global_period_s": 0.001,
+    "local_period_s": 0.001,
+    "field_period_s": 0.001,
+    "crossing_halfwidth_d": 2
+  },
+  "output": {
+    "near_dump": true,
+    "global_dump": true,
+    "global_period_s": 0.01,
+    "save_full_trajectory": false,
+    "retain_crossing_dump": true,
+    "compression": "gzip"
+  },
+  "integration": {
+    "dt_s": 5e-06,
+    "mpi_ranks": 1,
+    "omp_threads": 1,
+    "newton_pair": false
+  },
+  "field_orientation_deg": "90",
+  "magnetic_Bond": "30",
+  "dt_s": 5e-06,
+  "crossing_interval_s": 0.0001,
+  "opening_m": "0.00345",
+  "activation_step": 43200,
+  "observed_time_s": 1.99999999999997,
+  "N_above_neck_at_stop": 328,
+  "settled_sha256": "39c10a7a80a7e15abd4d701d8f2f61eb001cd5857e28cd95cde85a8e94c0e6dd",
+  "termination_reason": "HORIZON",
+  "mechanical_seed": "2026",
+  "magnetic_assignment_seed": "73026"
+}

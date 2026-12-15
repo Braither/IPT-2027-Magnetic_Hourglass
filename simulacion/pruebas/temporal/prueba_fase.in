@@ -1,0 +1,52 @@
+plugin load simulacion/plugins/magnetic_dipole_mix_time/build-release/magnetic_dipole_mix_time.dylib
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+region box block -0.03 0.03 -0.03 0.03 -0.0005 0.0005 units box
+create_box 2 box
+create_atoms 1 single -0.020 0.000 0.0 units box
+create_atoms 1 single -0.019 0.000 0.0 units box
+create_atoms 1 single 0.000 0.000 0.0 units box
+create_atoms 1 single 0.000 0.001 0.0 units box
+create_atoms 1 single 0.020 0.000 0.0 units box
+create_atoms 2 single 0.021 0.000 0.0 units box
+group grains type 1 2
+set group grains diameter 0.0005
+set group grains density 7870.0
+neighbor 0.0001 bin
+neigh_modify delay 0
+pair_style magnetic/dipole/mix/time 10 1.5707963267948966 0.00375 0.0005 5.150902954948265e-7 9.81
+pair_coeff * * 1.0 0.0
+pair_coeff * * periodic 10.0 0.3 0.0125
+timestep 2.0e-7
+thermo_style custom step time pe
+thermo 100000
+run 0
+write_dump grains custom ${out}_0.dump id type x y fx fy tqz modify sort id format float %.16g
+print "PHASE_POINT step=$(step) time=$(time) energy=$(pe)"
+run 62500
+write_dump grains custom ${out}_1.dump id type x y fx fy tqz modify sort id format float %.16g
+print "PHASE_POINT step=$(step) time=$(time) energy=$(pe)"
+run 62500
+write_dump grains custom ${out}_2.dump id type x y fx fy tqz modify sort id format float %.16g
+print "PHASE_POINT step=$(step) time=$(time) energy=$(pe)"
+run 125000
+write_dump grains custom ${out}_3.dump id type x y fx fy tqz modify sort id format float %.16g
+print "PHASE_POINT step=$(step) time=$(time) energy=$(pe)"
+run 125000
+write_dump grains custom ${out}_4.dump id type x y fx fy tqz modify sort id format float %.16g
+print "PHASE_POINT step=$(step) time=$(time) energy=$(pe)"
+run 125000
+write_dump grains custom ${out}_5.dump id type x y fx fy tqz modify sort id format float %.16g
+print "PHASE_POINT step=$(step) time=$(time) energy=$(pe)"
+pair_coeff * * deactivate
+run 0
+write_dump grains custom ${out}_disabled.dump id type x y fx fy tqz modify sort id format float %.16g
+pair_coeff * * activate
+run 0
+write_dump grains custom ${out}_enabled.dump id type x y fx fy tqz modify sort id format float %.16g
+print "PERIODIC_TEST_COMPLETE"

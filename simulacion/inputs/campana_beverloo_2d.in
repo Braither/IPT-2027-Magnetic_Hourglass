@@ -1,0 +1,128 @@
+# Referencia: vars requeridas por linea de comandos: dt, E, D, d, semilla.
+# Esferas 3D con centros restringidos a xy; sin campo magnetico.
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+variable rho equal 7870.0
+variable grav equal 9.81
+variable rc equal v_D/2
+variable tang equal tan(PI/6)
+variable out index resultados/paso4_beverloo/run
+variable maxblocks index 200
+variable N index 1200
+variable visual_dt index 0.002
+variable registro_dt index 0.00001
+variable full index 0
+variable semilla_extra index 812026
+variable near_step index 0
+region box block -0.041 0.041 -0.100 0.030 -0.0005 0.0005 units box
+create_box 1 box
+neighbor 0.0001 bin
+neigh_modify delay 0
+molecule tolva ${out}/tolva.line
+# La region para centros debe quedar al menos un radio dentro de cada pared.
+variable ri equal v_rc-v_d/(2*cos(PI/6))
+region llenado_izq plane -${ri} 0 0 1 ${tang} 0
+region llenado_der plane ${ri} 0 0 -1 ${tang} 0
+region volumen block -0.041 0.041 0.003 0.029 -0.0005 0.0005 units box
+region llenable intersect 3 volumen llenado_izq llenado_der side in
+pair_style granular
+variable gran string "hertz/material ${E} 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_coeff * * ${gran}
+create_atoms 1 random ${N} ${semilla} llenable overlap $(1.02*v_d) maxtry 2000
+# En aberturas estrechas, completar los pocos intentos aleatorios rechazados
+# sin cambiar N, la altura ni el modelo de contacto.
+variable faltantes equal v_N-count(all)
+if "${faltantes} > 0" then "create_atoms 1 random ${faltantes} ${semilla_extra} llenable overlap $(1.02*v_d) maxtry 200000"
+group grains type 1
+set group grains diameter ${d}
+set group grains density ${rho}
+variable np equal count(grains)
+if "${np} != ${N}" then "quit 2"
+fix paredes grains surface/global input mol tolva model 1 1 granular ${gran} neighbor nsq
+fix gravedad grains gravity ${grav} vector 0 -1 0
+fix integracion grains nve/sphere
+fix plano grains enforce2d
+fix tapon grains wall/gran granular ${gran} yplane 0.0 NULL
+timestep ${dt}
+variable sample equal round(0.0005/v_dt)
+variable dumpstep equal round(v_visual_dt/v_dt)
+variable detectstep equal round(v_registro_dt/v_dt)
+variable block equal round(0.036/v_dt)
+variable flowblock equal round(0.005/v_dt)
+variable massgrain equal v_rho*PI*v_d^3/6
+compute kt grains ke
+compute kr grains erotate/sphere
+compute ymax grains reduce max y
+variable kstar equal (c_kt+c_kr)/(v_N*v_massgrain*v_grav*v_d)
+variable rms equal sqrt(2*c_kt/(v_np*v_massgrain))
+variable ugatom atom mass*v_grav*y
+compute ug grains reduce sum v_ugatom
+variable present equal count(grains)
+region above block INF INF 0 INF INF INF units box
+variable above equal count(grains,above)
+variable removed internal 0
+variable now equal time
+thermo_style custom step time atoms v_present v_above v_kstar c_ymax cpu
+thermo 10000
+thermo_modify lost error
+dump traj grains custom ${dumpstep} ${out}/dumps/granos.dump id type x y z radius mass vx vy vz omegax omegay omegaz
+dump_modify traj sort id format float %.16g
+fix settleout all print ${sample} "${now} ${present} ${kstar} $(c_kt) $(c_kr) $(c_ymax) ${rms} $(c_ug)" file ${out}/datos/asentamiento.dat screen no title "# tiempo N Kstar Ktrans Krot ymax vrms Ug"
+fix kval all vector ${sample} v_kstar nmax 73
+variable kmax equal max(f_kval)
+variable ib loop 25
+label settle
+run ${block}
+print "VENTANA_ASENTAMIENTO time=${now} kmax=${kmax}"
+if "${kmax} < 1.0e-4" then "jump SELF settled"
+next ib
+jump SELF settle
+print "ERROR: asentamiento no alcanzado en 0.9 s"
+quit 3
+label settled
+unfix settleout
+write_restart ${out}/estados/asentado.restart
+write_dump grains custom ${out}/estados/asentado.dump id type x y z radius mass vx vy vz omegax omegay omegaz modify sort id
+variable t0 equal ${now}
+variable elapsed equal time-v_t0
+unfix tapon
+region medicion block INF INF $(-2*v_d) $(2*v_d) INF INF units box
+dump medida grains custom/gz ${detectstep} ${out}/datos/franja_10us.dump.gz id x y vx vy
+dump_modify medida region medicion sort id format float %.16g first yes compression_level 1
+region near block INF INF $(-v_d) $(2*v_d) INF INF units box
+region cuello_estructura block INF INF $(-v_d) $(10*v_d) INF INF units box
+if "${near_step} > 0" then "dump cuello grains custom/gz ${near_step} ${out}/datos/cuello_0p2ms.dump.gz id x y vx vy omegaz"
+if "${near_step} > 0" then "dump_modify cuello region cuello_estructura sort id format float %.16g first yes compression_level 1"
+compute katom grains ke/atom
+compute kratom grains erotate/sphere/atom
+compute localke grains reduce/region near sum c_katom c_kratom
+variable nlocal equal count(grains,near)
+variable k_local equal (c_localke[1]+c_localke[2])/((v_nlocal+(v_nlocal==0))*v_massgrain*v_grav*v_d)
+fix flowout all print ${sample} "${elapsed} ${present} ${above} ${removed} $(c_kt) $(c_kr) $(c_ymax) $(c_ug) ${nlocal} ${k_local}" file ${out}/datos/descarga.dat screen no title "# tiempo N_present N_sobre N_eliminados Ktrans Krot ymax Ug N_local Kstar_local"
+fix nhist all vector ${flowblock} v_above nmax 73
+variable range_n equal max(f_nhist)-min(f_nhist)
+variable jamcheck equal (v_elapsed>=0.36)*(v_range_n==0)*(v_above>=1)*(v_k_local<1.0e-4)
+variable endcheck equal (v_full==0)*(v_above<20)+(v_full==1)*(v_present==0)
+variable motivo internal 0
+region collector block INF INF INF -0.040 INF INF units box
+variable before equal count(grains)
+variable j loop ${maxblocks}
+label flow
+run ${flowblock}
+variable old equal ${before}
+write_dump grains custom ${out}/datos/eliminados_${j}.dump id x y z modify region collector sort id
+delete_atoms region collector compress no
+variable removed internal $(v_removed+v_old-count(grains))
+variable old delete
+if "${endcheck} > 0" then "variable motivo internal 1" "jump SELF finished"
+if "${jamcheck} == 1" then "variable motivo internal 2" "jump SELF finished"
+next j
+jump SELF flow
+label finished
+print "FIN_DESCARGA t=${elapsed} N=${present} N_sobre=${above} eliminados=${removed} motivo=${motivo}"
+write_dump grains custom ${out}/dumps/final.dump id type x y z radius mass vx vy vz omegax omegay omegaz modify sort id

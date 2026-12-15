@@ -1,0 +1,37 @@
+# Pruebas A (caída), B (paredes), C (30 granos).
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+region box block -0.041 0.041 -0.100 0.030 -0.0005 0.0005 units box
+create_box 1 box
+neighbor 0.0001 bin
+neigh_modify delay 0
+molecule tolva resultados/referencia_2d_E50MPa/geometria/tolva.line
+variable gran string "hertz/material 5e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_style granular
+pair_coeff * * ${gran}
+fix walls all surface/global input mol tolva model 1 1 granular ${gran} neighbor nsq
+if "${caso} == A" then "create_atoms 1 single 0 0.001 0 units box"
+if "${caso} == B" then "create_atoms 1 single -0.0075 0.010 0 units box" "create_atoms 1 single 0.0075 0.010 0 units box" "create_atoms 1 single -0.0020 0.0005 0 units box" "create_atoms 1 single 0.0020 0.0005 0 units box"
+region fill block -0.0015 0.0015 0.004 0.020 -0.0005 0.0005 units box
+if "${caso} == C" then "create_atoms 1 random 30 2026 fill overlap 0.00051 maxtry 2000"
+set type 1 diameter 0.0005
+set type 1 density 7870
+if "${caso} == B" then "region izq block INF 0 INF INF INF INF units box" "group izq region izq" "velocity izq set -0.1 0 0" "region der block 0 INF INF INF INF INF units box" "group der region der" "velocity der set 0.1 0 0"
+fix grav all gravity 9.81 vector 0 -1 0
+fix integrate all nve/sphere
+fix planar all enforce2d
+timestep 2e-7
+thermo_style custom step time atoms ke
+thermo 50000
+thermo_modify lost error
+variable dumpstep equal 5000
+if "${caso} == B" then "variable dumpstep equal 500"
+dump traj all custom ${dumpstep} resultados/referencia_2d_E50MPa/diagnosticos/prueba_${caso}.dump id type x y z radius vx vy vz fx fy fz
+dump_modify traj sort id format float %.16g
+if "${caso} == C" then "fix tapon all wall/gran granular ${gran} yplane 0 NULL" "run 150000" "unfix tapon"
+run 200000

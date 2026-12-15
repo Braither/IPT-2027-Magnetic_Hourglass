@@ -1,0 +1,25 @@
+# -var plugin ... -var out ...; sin contactos, gravedad ni cruce de corte.
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+boundary f f p
+newton off
+region box block -0.005 0.005 -0.005 0.005 -0.0005 0.0005 units box
+create_box 1 box
+create_atoms 1 single 0.0 0.0 0.0 units box
+create_atoms 1 single 0.0 0.00075 0.0 units box
+set group all diameter 0.0005
+set group all density 7870.0
+neighbor 0.0001 bin
+neigh_modify delay 0
+pair_style magnetic/dipole/fixed 1.0 0.0 0.0025 0.0005 5.150903e-7 9.81
+pair_coeff * *
+fix integracion all nve/sphere
+fix plano all enforce2d
+timestep 2.0e-7
+thermo_style custom step time ke pe etotal
+thermo 100
+dump traj all custom 100 ${out}/conservacion.dump id x y z vx vy vz fx fy fz radius
+dump_modify traj sort id format float %.16g
+run 5000

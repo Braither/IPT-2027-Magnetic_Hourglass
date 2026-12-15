@@ -1,0 +1,22 @@
+# Variables de línea de comandos: plugin, out, Bo, theta, cut, x2, y2, N.
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+boundary f f p
+newton off
+region box block -0.01 0.01 -0.01 0.01 -0.0005 0.0005 units box
+create_box 1 box
+create_atoms 1 single 0.0 0.0 0.0 units box
+if "${N} == 2" then "create_atoms 1 single ${x2} ${y2} 0.0 units box"
+set group all diameter 0.0005
+set group all density 7870.0
+neighbor 0.0001 bin
+neigh_modify delay 0
+pair_style magnetic/dipole/fixed ${Bo} ${theta} ${cut} 0.0005 5.150903e-7 9.81
+pair_coeff * *
+thermo_style custom step atoms pe pxx pyy pxy
+thermo 1
+run 0
+write_dump all custom ${out} id x y z fx fy fz tqx tqy tqz radius modify sort id format float %.16g
+print "MAGNETIC_PE $(pe:%.16g)"

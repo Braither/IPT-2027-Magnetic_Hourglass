@@ -1,0 +1,21 @@
+# Prueba barata de conteo; reproduce la región y las dos etapas de inserción.
+dimension 2
+units si
+atom_style sphere
+boundary f f p
+variable D equal 0.0015
+variable d equal 0.0005
+variable N equal 1200
+variable semilla equal 2026
+variable tang equal tan(PI/6)
+variable ri equal v_D/2-v_d/(2*cos(PI/6))
+region caja block -0.041 0.041 -0.100 0.030 -0.0005 0.0005 units box
+create_box 1 caja
+region izq plane -${ri} 0 0 1 ${tang} 0
+region der plane ${ri} 0 0 -1 ${tang} 0
+region volumen block -0.041 0.041 0.003 0.029 -0.0005 0.0005 units box
+region llenable intersect 3 volumen izq der side in
+create_atoms 1 random ${N} ${semilla} llenable overlap $(1.02*v_d) maxtry 2000
+variable faltantes equal v_N-count(all)
+if "${faltantes} > 0" then "create_atoms 1 random ${faltantes} 812026 llenable overlap $(1.02*v_d) maxtry 200000"
+print "N_FINAL=$(count(all))"

@@ -1,0 +1,23 @@
+# Lista de vecinos y fuerzas tras borrar una partícula; -var plugin ... -var out ...
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+boundary f f p
+newton off
+region box block -0.01 0.01 -0.01 0.01 -0.0005 0.0005 units box
+create_box 1 box
+create_atoms 1 single 0.0 0.0 0.0 units box
+create_atoms 1 single 0.0 0.00075 0.0 units box
+create_atoms 1 single 0.005 0.005 0.0 units box
+group third id 3
+set group all diameter 0.0005
+set group all density 7870.0
+neighbor 0.0001 bin
+neigh_modify delay 0
+pair_style magnetic/dipole/fixed 1 0 0.0025 0.0005 5.150903e-7 9.81
+pair_coeff * *
+run 0
+delete_atoms group third compress no
+run 0
+write_dump all custom ${out} id x y z fx fy fz radius modify sort id format float %.16g

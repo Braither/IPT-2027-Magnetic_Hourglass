@@ -1,0 +1,88 @@
+# Pruebas A, B y C: una esfera 3D en una simulacion dimension 2.
+# Uso: lmp -var caso A|B|C -var D 0.005 -in prueba_particula_2d.in
+dimension       2
+units           si
+atom_style      sphere
+atom_modify     map array
+boundary        f f p
+comm_modify     vel yes
+newton          off
+
+variable        d equal 0.0005
+variable        rho3d equal 7870.0
+variable        tang equal tan(PI/6.0)
+variable        rc equal ${D}/2.0
+variable        H equal 0.030
+variable        rw equal ${d}/10.0
+variable        wall_spacing equal 0.00008
+variable        wall_margin equal ${rw}/cos(PI/6.0)
+variable        wall_d equal 2.0*${rw}
+variable        nw equal ceil(${H}/${wall_spacing})+1
+variable        x0 equal 0.0
+variable        y0 equal 0.010
+variable        vx0 equal 0.0
+variable        vy0 equal 0.0
+if "${caso} == B" then "variable x0 equal -${rc}-0.010*${tang}+${d}/2.0"
+if "${caso} == B" then "variable y0 equal 0.010"
+if "${caso} == C" then "variable x0 equal ${rc}+0.0010*${tang}-${d}/2.0"
+if "${caso} == C" then "variable y0 equal 0.0010"
+
+region          caja block -0.041 0.041 -0.020 0.030 -0.0005 0.0005 units box
+create_box      2 caja
+neighbor        0.0001 bin
+neigh_modify    delay 0
+
+variable        iw loop ${nw}
+variable        yw equal (v_iw-1.0)*${wall_spacing}
+variable        xleft equal -v_rc-v_yw*v_tang-v_wall_margin
+variable        xright equal v_rc+v_yw*v_tang+v_wall_margin
+label           crear_izquierda
+create_atoms    2 single $(v_xleft) $(v_yw) 0.0 units box
+next            iw
+jump            SELF crear_izquierda
+variable        iw delete
+variable        iw loop ${nw}
+label           crear_derecha
+create_atoms    2 single $(v_xright) $(v_yw) 0.0 units box
+next            iw
+jump            SELF crear_derecha
+variable        iw delete
+
+group           wall type 2
+set             group wall diameter ${wall_d}
+set             group wall density ${rho3d}
+write_dump      wall custom resultados/validacion_geometrica/ovito/paredes_${caso}.dump id type x y z radius
+create_atoms    1 single ${x0} ${y0} 0.0 units box
+set             type 1 diameter ${d}
+set             type 1 density ${rho3d}
+velocity        all set 0.0 0.0 0.0
+velocity        all set ${vx0} ${vy0} 0.0
+group           grains type 1
+
+pair_style      granular
+pair_coeff      * * hertz/material 5e6 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji
+fix             paredes_fijas wall freeze
+fix             gravedad grains gravity 9.81 vector 0.0 -1.0 0.0
+fix             integracion grains nve/sphere
+fix             plano grains enforce2d
+fix             tapon grains wall/gran granular hertz/material 5e6 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji yplane 0.0 NULL
+timestep        1e-6
+variable        t equal time
+variable        ygrain equal xcm(grains,y)
+variable        xgrain equal xcm(grains,x)
+variable        vygrain equal vcm(grains,y)
+variable        vxgrain equal vcm(grains,x)
+variable        zgrain equal xcm(grains,z)
+variable        vzgrain equal vcm(grains,z)
+variable        mg equal mass(grains)
+variable        mexpected equal ${rho3d}*PI*${d}^3/6.0
+compute         erot grains erotate/sphere
+thermo_style    custom step time v_ygrain v_vygrain v_zgrain v_vzgrain v_mg v_mexpected c_erot cpu
+thermo          1000
+# 101 fotogramas en 10000 pasos; no cambia el paso de integracion ni los datos.
+dump            trayectoria grains custom 100 resultados/validacion_geometrica/dumps/particula_${caso}.dump id type x y z radius mass vx vy vz omegax omegay omegaz
+thermo_modify   lost error
+run             0
+unfix           tapon
+fix             datos all print 10 "${t} ${xgrain} ${ygrain} ${vxgrain} ${vygrain} ${zgrain} ${vzgrain} ${mg} ${mexpected}" file resultados/validacion_geometrica/datos/particula_${caso}.dat screen no title "# t x y vx vy z vz mass expected"
+run             10000

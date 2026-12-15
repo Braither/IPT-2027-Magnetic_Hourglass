@@ -1,0 +1,24 @@
+{
+  "updated_utc": "2026-12-11T13:43:02.336553+00:00",
+  "planned": 128,
+  "counts": {
+    "VALID": 128
+  },
+  "stages": {
+    "large": {
+      "VALID": 12
+    },
+    "long": {
+      "VALID": 20
+    },
+    "poly": {
+      "VALID": 24
+    },
+    "stat": {
+      "VALID": 60
+    },
+    "time": {
+      "VALID": 12
+    }
+  }
+}

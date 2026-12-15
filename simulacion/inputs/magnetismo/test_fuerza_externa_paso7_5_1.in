@@ -1,0 +1,48 @@
+# Tiny external-force test. Variables: plugin, out, b_grad, m.
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+region box block -0.02 0.02 -0.02 0.02 -0.0005 0.0005 units box
+create_box 2 box
+# IDs 1-2 are isolated for acceleration. IDs 3-4 form a mixed tangential contact
+# whose existing force/torque must be preserved when the external fix is added.
+create_atoms 1 single -0.005 0.005 0.0 units box
+create_atoms 2 single 0.005 0.005 0.0 units box
+create_atoms 1 single -0.0002500 0.010 0.0 units box
+create_atoms 2 single 0.0002490 0.010 0.0 units box
+group grains type 1 2
+group magnetizable type 1
+set group grains diameter 0.0005
+set group grains density 7870.0
+set atom 3 vy 1.0e-5
+set atom 4 vy -1.0e-5
+neighbor 0.0001 bin
+neigh_modify delay 0
+variable grav equal 9.81
+variable bgrad equal ${b_grad}
+variable massgrain equal 7870.0*PI*0.0005^3/6.0
+variable f_external equal -v_bgrad*v_massgrain*v_grav
+variable U_external atom v_bgrad*mass*v_grav*y
+variable gran string "hertz/material 5.0e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_style hybrid/overlay granular magnetic/dipole/mix 0.0 0.0 0.00375 0.0005 ${m} 9.81
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/mix 1.0 0.0
+pair_coeff * * magnetic/dipole/mix deactivate
+fix gravity grains gravity 9.81 vector 0 -1 0
+fix integrate grains nve/sphere
+fix planar grains enforce2d
+timestep 2.0e-7
+run 20
+run 0
+write_dump grains custom ${out}_before.dump id type radius mass x y vx vy omegaz fx fy tqz modify sort id format float %.16g
+fix external magnetizable addforce 0.0 v_f_external 0.0 energy v_U_external
+fix_modify external energy yes
+run 0
+write_dump grains custom ${out}_after.dump id type radius mass x y vx vy omegaz fx fy tqz modify sort id format float %.16g
+run 1
+write_dump grains custom ${out}_acceleration.dump id type radius mass x y vx vy omegaz fx fy tqz modify sort id format float %.16g

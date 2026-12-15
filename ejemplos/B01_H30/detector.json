@@ -1,0 +1,14 @@
+{
+  "frames": 20001,
+  "saltos_de_frames": 0,
+  "max_abs_vy_m_s": 0.5440710294545489,
+  "paso_muestreo_s": 0.0001,
+  "cota_desplazamiento_muestreada_m": 5.440710294545489e-05,
+  "apertura_s": 0.216,
+  "eventos": 876,
+  "primeros": 872,
+  "descendentes": 874,
+  "ascendentes": 2,
+  "anomalias_fuera": 0,
+  "tiempo_procesamiento_s": 0.49269679200369865
+}

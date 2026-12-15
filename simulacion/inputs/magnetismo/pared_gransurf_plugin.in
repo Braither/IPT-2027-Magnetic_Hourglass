@@ -1,0 +1,27 @@
+# Una esfera solapada ligeramente con la pared izquierda; el campo no actúa sobre la pared.
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+boundary f f p
+newton off
+comm_modify vel yes
+region box block -0.041 0.041 -0.10 0.030 -0.0005 0.0005 units box
+create_box 1 box
+molecule tolva simulacion/resultados/referencia_2d_E50MPa/geometria/tolva.line
+create_atoms 1 single -0.00799 0.010 0.0 units box
+set group all diameter 0.0005
+set group all density 7870.0
+neighbor 0.0001 bin
+neigh_modify delay 0
+variable gran string "hertz/material 5.0e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_style hybrid/overlay granular magnetic/dipole/fixed 1.0 0.0 0.0025 0.0005 5.150903e-7 9.81
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/fixed
+fix paredes all surface/global input mol tolva model 1 1 granular ${gran} neighbor nsq
+fix integracion all nve/sphere
+fix plano all enforce2d
+timestep 2e-7
+thermo_style custom step pe
+run 1
+write_dump all custom ${out} id x y z fx fy fz tqx tqy tqz radius modify sort id format float %.16g

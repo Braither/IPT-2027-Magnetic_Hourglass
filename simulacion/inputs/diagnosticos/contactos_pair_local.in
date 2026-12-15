@@ -1,0 +1,16 @@
+# Prueba de disponibilidad de fuerzas grano-grano, sin avanzar el tiempo.
+# No representa fuerzas en el arco final: lee el estado asentado del paso 4.
+units si
+dimension 2
+atom_style sphere
+boundary f f p
+read_restart resultados/paso4_beverloo/Dd4_s2026/estados/asentado.restart
+comm_modify vel yes
+variable gran string "hertz/material 5e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+molecule tolva resultados/paso4_beverloo/Dd4_s2026/tolva.line
+fix paredes all surface/global input mol tolva model 1 1 granular ${gran} neighbor nsq
+compute ids all property/local patom1 patom2 cutoff radius
+compute fuerzas all pair/local dist fx fy fz p1 p2 p3 cutoff radius
+dump pares all local 1 resultados/paso5_microatascos/diagnosticos/pares_asentado_Dd4.dump index c_ids[1] c_ids[2] c_fuerzas[1] c_fuerzas[2] c_fuerzas[3] c_fuerzas[4] c_fuerzas[5] c_fuerzas[6] c_fuerzas[7]
+dump_modify pares first yes
+run 0

@@ -1,0 +1,47 @@
+# Configuración libre trasladada rígidamente sobre un segmento no magnético.
+plugin load ${plugin}
+dimension 2
+units si
+atom_style sphere
+atom_modify map array
+boundary f f p
+comm_modify vel yes
+newton off
+region box block -0.050 0.050 -0.020 0.020 -0.0005 0.0005 units box
+create_box 1 box
+include ${coords}
+group grains type 1
+set group grains diameter 0.0005
+set group grains density 7870.0
+velocity grains set 0.0 0.0 0.0
+neighbor 0.0001 bin
+neigh_modify delay 0
+molecule piso simulacion/resultados/paso6_2/geometria/piso.line
+variable gran string "hertz/material 5.0e7 0.5 0.3 tangential mindlin NULL 1.0 0.5 damping tsuji"
+pair_style hybrid/overlay granular magnetic/dipole/fixed 1.0 ${theta} 0.0025 0.0005 5.150903e-7 9.81
+pair_coeff * * granular ${gran}
+pair_coeff * * magnetic/dipole/fixed
+fix suelo grains surface/global input mol piso model 1 1 granular ${gran} neighbor nsq
+fix gravedad grains gravity 9.81 vector 0.0 -1.0 0.0
+fix integracion grains nve/sphere
+fix plano grains enforce2d
+timestep 2.0e-7
+compute kt grains ke
+compute kr grains erotate/sphere
+compute ep all pe
+fix energia all ave/time 500 1 500 c_kt c_kr c_ep file ${out}/energia.dat
+dump traj grains custom 500 ${out}/trayectoria.dump id type x y z vx vy vz radius mass omegax omegay omegaz fx fy fz tqx tqy tqz
+dump_modify traj sort id format float %.16g
+thermo_style custom step time atoms ke pe cpu
+thermo 50000
+thermo_modify lost error
+variable nsteps equal ${steps}
+variable nfull equal floor(v_nsteps/100000.0)
+variable ib loop ${nfull}
+label batch
+run 100000
+next ib
+jump SELF batch
+variable remainder equal v_nsteps-100000*v_nfull
+if "${remainder} > 0" then "run ${remainder}"
+write_dump grains custom ${out}/final.dump id type x y z vx vy vz radius mass omegax omegay omegaz fx fy fz tqx tqy tqz modify sort id format float %.16g
