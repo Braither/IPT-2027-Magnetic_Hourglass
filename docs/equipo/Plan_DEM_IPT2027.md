@@ -4,25 +4,6 @@
 
 With a vertical field, all 1,200 grains left the hopper in 1.004 s. With a horizontal field of the same strength, 328 remained at 2 s. Follow preparation B01 from the contact law to the outlet counter, then check what holds across independent preparations.
 
-## The talk
-
-**Seven slides in 12 minutes.** Use the first example to invite a prediction. Spend the most time on the magnetic extension and the response of the flow within each cycle. Keep the equations and test records below available for questions.
-
-| Time | Slide | What to show and say |
-|---|---|---|
-| 0:00–1:00 | 1. Same grains, two outcomes | Synchronize B01 H30 and V30 at opening. Pause before the last frame. Ask which input changed. Show the shared settled state and the path from Python to LAMMPS to the crossing detector. |
-| 1:00–2:30 | 2. What does “quasi-2D” mean here? | Draw a side view of the model, a narrow cell with plates and a 3D hopper. Mark the missing front and back contacts. Explain why this geometry helps us isolate mechanisms and which measurements it cannot predict directly. |
-| 2:30–4:00 | 3. What makes a grain stop? | Draw one sliding contact and one head-on bounce. Show how LAMMPS advances position and spin. Use the measured numerical rebound to separate a software check from a material measurement. |
-| 4:00–6:30 | 4. What did we add to LAMMPS? | Draw two magnetic grains end to end, then side by side. Predict the signs and the 2:1 force ratio. Show the two short code excerpts below. Add one gradient arrow and a time-dependent amplitude to explain the other extensions. |
-| 6:30–8:00 | 5. What do we actually count? | Replay the three crossings of grain 1151 as a timeline. Compute the 872 net crossings and both rates. Compare 14/20 horizontal with 9/20 vertical blockages at the cutoff. |
-| 8:00–10:30 | 6. Can the rate oscillate while its average barely changes? | Start with the 5 Hz field and steady H15 control. Show the rate through one interaction cycle. Then reset the clock for the separate experiment that changes the field after a blockage forms. |
-| 10:30–12:00 | 7. Which claims survive the checks? | Put the two-grain test, timestep comparison and proposed lab measurements side by side. End by asking which other changes could produce a similar rate trace. |
-
-**10-minute version.** Use two stills, explain the field gradient in one sentence and show only the 5 Hz example. Keep the rebound check, the 20-preparation comparison and the distinction between ongoing flow and recovery.
-
-**15-minute version.** Add the force–energy check, switch between 5 and 25 Hz, and ask the audience to design a grain–wall calibration. Use the extra time to discuss why a change in the mean rate alone is ambiguous.
-
-**Presentation format.** Prepare a PDF with one argument per slide and a 10–15 s synchronized video for the opening. Use identical camera scale and playback speed. Keep a still at the cutoff as a fallback. Use the offline guide for the phase plot, code and evidence. The existing progress deck provides the statistical appendix. The new technical talk is a plan at this stage.
 
 ## From grains to measurements
 
