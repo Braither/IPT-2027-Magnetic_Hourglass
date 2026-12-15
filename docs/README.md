@@ -1,20 +1,27 @@
-# Documentos y mapa de rutas
+# Team documents and file locations
 
-- [Avances del equipo](equipo/Avances_IPT2027_flujo_bloqueo_y_trampas.pdf) y [definiciones de las mediciones](equipo/Guia_IPT2027_mediciones_y_preguntas.pdf).
-- [Charla sobre el código](equipo/Plan_DEM_IPT2027.md) y [guía interactiva para descargar](equipo/Plan_DEM_IPT2027.html).
-- [Síntesis con M.IV](equipo/Analisis_granular_con_MIV.pdf) y [resultados por campaña](../resultados/README.md).
-- [Diseño y protocolos](../campanas/README.md), [informe de simulación](antecedentes/HourglassSimulation.pdf) y [antecedente de Beverloo](antecedentes/Ley_de_Beverloo_extendida_campo_magnetico.pdf).
+## English simulation talk
 
-## Cómo leer las rutas de la guía histórica
+- [Read the talk plan and technical guide](equipo/Plan_DEM_IPT2027.md) on GitHub.
+- [Download the interactive HTML](equipo/Plan_DEM_IPT2027.html) and open it in a browser. The timing controls, four-frequency flow plot and embedded code excerpts work offline. Keep the surrounding checkout for links to source files.
+- [What works from a clean download](equipo/Plan_DEM_IPT2027.md#download-and-file-map) distinguishes checks that use only the shared files from work that needs the local archive.
 
-| Prefijo en la guía | Ubicación actual |
+## Earlier team materials in Spanish
+
+- [Progress slides](equipo/Avances_IPT2027_flujo_bloqueo_y_trampas.pdf) and [measurement definitions](equipo/Guia_IPT2027_mediciones_y_preguntas.pdf).
+- [Combined results with M.IV](equipo/Analisis_granular_con_MIV.pdf) and [results by campaign](../resultados/README.md).
+- [Design and protocols](../campanas/README.md), [original simulation report](antecedentes/HourglassSimulation.pdf) and [Beverloo background](antecedentes/Ley_de_Beverloo_extendida_campo_magnetico.pdf).
+
+## Reading historical paths
+
+| Earlier label | Current location |
 |---|---|
-| DEM · plugins, inputs o scripts | [Simulación](../simulacion/) |
-| Campañas · código de la serie | [Campañas](../campanas/) |
-| Campañas · report o derived | [Resultados](../resultados/README.md) por serie |
-| Estudio · refuerzo_MIV_20261211 | [Ejecutores M.IV](../campanas/miv/) e [informe](../resultados/MIV/INFORME_MIV.md) |
-| Estudio · analisis_20261210_final | [Análisis](../analisis/) y [tablas](../resultados/sintesis/) |
-| Estudio · output/pdf | [Material para el equipo](equipo/) |
-| Repositorio · herramientas, corridas y dumps completos | Archivo local fuera de Git |
+| DEM · plugins, inputs or scripts | [Simulation](../simulacion/) |
+| Campañas · execution scripts | [Campaigns](../campanas/) |
+| Campañas · report or derived | [Results by series](../resultados/README.md) |
+| Estudio · refuerzo_MIV_20261211 | [M.IV runners](../campanas/miv/) and [report](../resultados/MIV/INFORME_MIV.md) |
+| Estudio · analisis_20261210_final | [Analysis](../analisis/) and [selected tables](../resultados/sintesis/) |
+| Estudio · output/pdf | [Team material](equipo/) |
+| Repositorio · tools, full runs and trajectories | [Presenter’s local archive](equipo/Plan_DEM_IPT2027.md#local-archive-for-the-presenter), outside Git |
 
-El [registro de procedencia](procedencia.csv) relaciona cada archivo seleccionado con su fuente. El prefijo `base/` designa el proyecto original y `estudio/` la carpeta externa de análisis. Las huellas corresponden a los originales antes de adaptar rutas o acortar tablas. Los índices, la comprobación ligera y los comandos de prueba se crearon durante la reorganización. Las rutas y números de línea de los documentos históricos corresponden a la versión en que se prepararon.
+In the [source inventory](procedencia.csv), `base/` denotes the original project and `estudio/` the external analysis folder. Hashes identify the imported sources before adaptation. For the English guide they identify the earlier Spanish files. Historical documents retain the paths and line numbers used when they were written.
