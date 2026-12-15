@@ -1,6 +1,6 @@
 # IPT 2027 · Magnetic hourglass
 
-How do grain contacts and magnetic fields change the flow through a narrow opening? This repository brings together the discrete element method (DEM) simulations, magnetic extensions, laboratory measurements and selected results.
+How do grain contacts and magnetic fields change the flow through a narrow opening? This repository brings together the discrete element method (DEM) simulations, magnetic extensions and selected results.
 
 **Start with the [English simulation guide](docs/equipo/Plan_DEM_IPT2027.md).** It follows a single preparation from the input file to the measured discharge. For the interactive version, download the repository and open [Plan_DEM_IPT2027.html](docs/equipo/Plan_DEM_IPT2027.html) in a browser. Choose a 10-, 12- or 15-minute talk and compare the measured flow at four field frequencies. No installation is needed to read it.
 
